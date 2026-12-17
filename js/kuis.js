@@ -91,7 +91,65 @@
     ['suhu-kalor-gas', 'Berapa kalor yang diperlukan untuk menaikkan suhu 2 kg air sebesar 10 °C? (c air = 4.200 J/kg·K)', '84.000 J', ['8.400 J', '42.000 J', '840.000 J'], 'Q = m · c · ΔT = 2 × 4.200 × 10 = 84.000 J.'],
     ['suhu-kalor-gas', 'Gas pada suhu tetap dimampatkan hingga volumenya setengah. Tekanannya menjadi ...', '2 kali semula', ['½ kali semula', 'tetap', '4 kali semula'], 'Hukum Boyle: P · V konstan. Volume setengah berarti tekanan dua kali.'],
     ['suhu-kalor-gas', 'Perpindahan kalor yang tidak memerlukan medium adalah ...', 'radiasi', ['konduksi', 'konveksi', 'difusi'], 'Kalor matahari sampai ke Bumi lewat ruang hampa sebagai radiasi gelombang elektromagnetik.'],
-    ['suhu-kalor-gas', 'Gas dalam wadah tertutup (volume tetap) dipanaskan dari 300 K menjadi 600 K. Tekanannya menjadi ...', '2 kali semula', ['½ kali semula', 'tetap', '4 kali semula'], 'Hukum Gay-Lussac: P/T konstan pada volume tetap. Suhu mutlak dua kali berarti tekanan dua kali.']
+    ['suhu-kalor-gas', 'Gas dalam wadah tertutup (volume tetap) dipanaskan dari 300 K menjadi 600 K. Tekanannya menjadi ...', '2 kali semula', ['½ kali semula', 'tetap', '4 kali semula'], 'Hukum Gay-Lussac: P/T konstan pada volume tetap. Suhu mutlak dua kali berarti tekanan dua kali.'],
+
+    /* ---- laju reaksi ---- */
+    ['laju-reaksi', 'Konsentrasi pereaksi A dilipatkan dua dan laju reaksi menjadi empat kali. Orde reaksi terhadap A adalah ...', '2', ['0', '1', '4'], 'Orde m memenuhi 2^m = 4, sehingga m = 2.'],
+    ['laju-reaksi', 'Katalis mempercepat reaksi dengan cara ...', 'menurunkan energi aktivasi', ['menaikkan energi pereaksi', 'menggeser kesetimbangan ke arah produk', 'menambah jumlah produk akhir'], 'Katalis membuka jalur reaksi dengan energi aktivasi lebih rendah. Katalis tidak habis dan tidak mengubah jumlah produk akhir.'],
+    ['laju-reaksi', 'Serbuk seng bereaksi dengan asam lebih cepat daripada seng bongkahan dengan massa sama karena ...', 'luas permukaannya lebih besar', ['energi aktivasinya lebih kecil', 'suhunya lebih tinggi', 'massanya lebih kecil'], 'Serbuk memiliki lebih banyak permukaan yang bisa ditumbuk partikel asam, sehingga tumbukan efektif lebih sering.'],
+    ['laju-reaksi', 'Laju suatu reaksi menjadi dua kali setiap suhu naik 10 °C. Jika suhu naik 30 °C, laju menjadi ...', '8 kali', ['6 kali', '4 kali', '9 kali'], 'Kenaikan 30 °C berarti tiga kali kenaikan 10 °C, sehingga laju menjadi 2 × 2 × 2 = 8 kali.'],
+
+    /* ---- kesetimbangan ---- */
+    ['kesetimbangan-kimia', 'Pada kesetimbangan dinamis, ...', 'laju reaksi maju sama dengan laju reaksi balik', ['reaksi berhenti', 'konsentrasi semua zat sama besar', 'seluruh pereaksi telah habis'], 'Reaksi tetap berlangsung ke dua arah dengan laju sama, sehingga konsentrasi tampak tidak berubah.'],
+    ['kesetimbangan-kimia', 'Ekspresi Kc untuk reaksi N₂ + 3H₂ ⇌ 2NH₃ adalah ...', '[NH₃]² / ([N₂][H₂]³)', ['[NH₃] / ([N₂][H₂])', '[N₂][H₂]³ / [NH₃]²', '2[NH₃] / (3[H₂] + [N₂])'], 'Konsentrasi produk dipangkatkan koefisiennya di pembilang, pereaksi di penyebut.'],
+    ['kesetimbangan-kimia', 'Pada N₂ + 3H₂ ⇌ 2NH₃, tekanan dinaikkan dengan memperkecil volume. Kesetimbangan bergeser ke ...', 'kanan (NH₃ bertambah)', ['kiri (N₂ dan H₂ bertambah)', 'tidak bergeser', 'arah yang tidak dapat ditentukan'], 'Sisi kanan hanya berisi 2 mol gas, sisi kiri 4 mol. Tekanan tinggi menggeser kesetimbangan ke sisi dengan mol gas lebih sedikit.'],
+    ['kesetimbangan-kimia', 'Penambahan katalis pada sistem kesetimbangan akan ...', 'mempercepat tercapainya kesetimbangan tanpa menggeser posisinya', ['menggeser kesetimbangan ke produk', 'menggeser kesetimbangan ke pereaksi', 'mengubah nilai tetapan K'], 'Katalis mempercepat reaksi maju dan balik sama besar.'],
+    ['kesetimbangan-kimia', 'Reaksi eksoterm dalam keadaan setimbang dipanaskan. Kesetimbangan bergeser ke arah ...', 'pereaksi', ['produk', 'tidak bergeser', 'semua arah sekaligus'], 'Kenaikan suhu menggeser kesetimbangan ke arah reaksi yang menyerap kalor (endoterm). Untuk reaksi eksoterm itu arah balik.'],
+
+    /* ---- redoks dan elektrokimia ---- */
+    ['redoks-elektrokimia', 'Bilangan oksidasi Mn dalam KMnO₄ adalah ...', '+7', ['+2', '+4', '+6'], 'K = +1, O = −2 × 4 = −8, jumlah harus 0, sehingga Mn = +7.'],
+    ['redoks-elektrokimia', 'Pada reaksi Zn + Cu²⁺ → Zn²⁺ + Cu, zat yang bertindak sebagai oksidator adalah ...', 'Cu²⁺', ['Zn', 'Zn²⁺', 'Cu'], 'Cu²⁺ mengalami reduksi (+2 menjadi 0) dan mengoksidasi Zn, jadi Cu²⁺ adalah oksidator.'],
+    ['redoks-elektrokimia', 'Pada sel Volta, anode adalah elektrode tempat terjadi ...', 'oksidasi dan bermuatan negatif', ['reduksi dan bermuatan positif', 'reduksi dan bermuatan negatif', 'oksidasi dan bermuatan positif'], 'Pada sel Volta, anode kutub negatif tempat oksidasi, katode kutub positif tempat reduksi.'],
+    ['redoks-elektrokimia', 'Diketahui E° Zn²⁺/Zn = −0,76 V dan E° Cu²⁺/Cu = +0,34 V. Potensial sel Zn–Cu adalah ...', '+1,10 V', ['+0,42 V', '−1,10 V', '+0,76 V'], 'E° sel = E° katode − E° anode = 0,34 − (−0,76) = 1,10 V, dengan Cu sebagai katode.'],
+    ['redoks-elektrokimia', 'Pada sel elektrolisis, reaksi reduksi terjadi di ...', 'katode', ['anode', 'jembatan garam', 'kedua elektrode sekaligus'], 'Pada elektrolisis katode berkutub negatif dan menarik kation yang akan tereduksi.'],
+    ['redoks-elektrokimia', 'Korosi besi memerlukan ...', 'oksigen dan air', ['gas nitrogen kering', 'hanya cahaya matahari', 'air dalam ruang hampa'], 'Besi teroksidasi oleh oksigen dengan bantuan air, membentuk karat (besi oksida terhidrasi).'],
+
+    /* ---- hidrokarbon ---- */
+    ['hidrokarbon', 'Rumus umum alkana adalah ...', 'C<sub>n</sub>H<sub>2n+2</sub>', ['C<sub>n</sub>H<sub>2n</sub>', 'C<sub>n</sub>H<sub>2n−2</sub>', 'C<sub>n</sub>H<sub>n</sub>'], 'Alkana memiliki ikatan tunggal saja sehingga paling banyak mengikat hidrogen: 2n + 2 atom H.'],
+    ['hidrokarbon', 'Berapa jumlah atom hidrogen dalam satu molekul pentana (5 atom karbon)?', '12', ['10', '11', '14'], 'Pentana adalah alkana dengan n = 5, sehingga jumlah H = 2n + 2 = 12 (C₅H₁₂).'],
+    ['hidrokarbon', 'Etena dialirkan ke air brom yang berwarna jingga. Yang teramati adalah ...', 'warna jingga memudar', ['warna menjadi makin pekat', 'terbentuk endapan putih', 'tidak ada perubahan'], 'Ikatan rangkap pada alkena mengalami adisi dengan brom sehingga warna brom hilang. Alkana tidak bereaksi dengan cara ini.'],
+    ['hidrokarbon', 'Pembakaran sempurna hidrokarbon menghasilkan ...', 'CO₂ dan H₂O', ['CO dan H₂', 'C dan H₂O', 'CO dan jelaga'], 'Dengan oksigen berlebih, semua karbon menjadi CO₂ dan semua hidrogen menjadi H₂O.'],
+    ['hidrokarbon', 'Senyawa CH₃–CH=CH₂ bernama ...', 'propena', ['propana', 'propuna', 'butena'], 'Tiga karbon (prop-) dan satu ikatan rangkap dua (-ena) menghasilkan propena.'],
+    ['hidrokarbon', 'Fraksi-fraksi minyak bumi dipisahkan dengan cara ...', 'distilasi bertingkat', ['penyaringan', 'kromatografi kertas', 'sublimasi'], 'Setiap fraksi memiliki rentang titik didih berbeda, sehingga dapat dipisahkan dalam menara distilasi.'],
+
+    /* ---- momentum dan impuls ---- */
+    ['momentum-impuls', 'Momentum benda 3 kg yang bergerak 4 m/s adalah ...', '12 kg·m/s', ['7 kg·m/s', '1,33 kg·m/s', '48 kg·m/s'], 'p = m · v = 3 × 4 = 12 kg·m/s.'],
+    ['momentum-impuls', 'Gaya 50 N bekerja selama 0,2 s pada sebuah bola. Impuls yang diberikan adalah ...', '10 N·s', ['250 N·s', '0,004 N·s', '50,2 N·s'], 'I = F · Δt = 50 × 0,2 = 10 N·s, yang sama dengan perubahan momentum bola.'],
+    ['momentum-impuls', 'Bola 2 kg bergerak 3 m/s menumbuk bola 1 kg yang diam, lalu keduanya menyatu. Kecepatan setelah tumbukan adalah ...', '2 m/s', ['1 m/s', '3 m/s', '4,5 m/s'], 'Momentum kekal: 2 × 3 = (2 + 1) × v′, sehingga v′ = 2 m/s.'],
+    ['momentum-impuls', 'Koefisien restitusi pada tumbukan lenting sempurna bernilai ...', '1', ['0', '0,5', '2'], 'Pada tumbukan lenting sempurna kecepatan relatif sebelum dan sesudah tumbukan sama besar, jadi e = 1.'],
+    ['momentum-impuls', 'Momentum total suatu sistem tetap jika ...', 'resultan gaya luar pada sistem sama dengan nol', ['energi kinetik sistem selalu tetap', 'semua benda bergerak lurus', 'massa benda sama besar'], 'Itulah syarat hukum kekekalan momentum. Energi kinetik tidak selalu kekal.'],
+
+    /* ---- fluida ---- */
+    ['fluida', 'Tekanan hidrostatis pada kedalaman 5 m dalam air (ρ = 1.000 kg/m³, g = 10 m/s²) adalah ...', '50.000 Pa', ['5.000 Pa', '500 Pa', '500.000 Pa'], 'P = ρ · g · h = 1.000 × 10 × 5 = 50.000 Pa.'],
+    ['fluida', 'Pada pompa hidrolik, piston kecil luas 10 cm² diberi gaya 50 N. Gaya pada piston besar luas 200 cm² adalah ...', '1.000 N', ['2,5 N', '250 N', '10.000 N'], 'F₂ = F₁ × A₂ / A₁ = 50 × 200 / 10 = 1.000 N.'],
+    ['fluida', 'Benda bervolume 0,002 m³ tercelup seluruhnya dalam air (ρ = 1.000 kg/m³, g = 10 m/s²). Gaya apungnya adalah ...', '20 N', ['2 N', '200 N', '0,02 N'], 'F = ρ · g · V = 1.000 × 10 × 0,002 = 20 N.'],
+    ['fluida', 'Sebuah benda akan mengapung dalam fluida bila ...', 'massa jenis benda lebih kecil daripada massa jenis fluida', ['massa jenis benda lebih besar daripada massa jenis fluida', 'massa benda lebih besar daripada massa fluida', 'volume benda lebih besar daripada volume fluida'], 'Bila ρ benda < ρ fluida, gaya apung penuh melebihi berat benda sehingga sebagian benda muncul di permukaan.'],
+    ['fluida', 'Sayap pesawat mendapat gaya angkat karena udara di atas sayap ...', 'mengalir lebih cepat sehingga tekanannya lebih kecil', ['mengalir lebih lambat sehingga tekanannya lebih kecil', 'mengalir lebih cepat sehingga tekanannya lebih besar', 'bersuhu lebih tinggi sehingga massa jenisnya besar'], 'Menurut Bernoulli, kecepatan besar berarti tekanan kecil, sehingga tekanan di bawah sayap mendorong ke atas.'],
+
+    /* ---- optik ---- */
+    ['optik-geometri', 'Sinar datang membentuk sudut 30° terhadap garis normal cermin datar. Sudut pantulnya adalah ...', '30°', ['60°', '15°', '90°'], 'Hukum pemantulan: sudut datang sama dengan sudut pantul.'],
+    ['optik-geometri', 'Benda diletakkan 20 cm di depan cermin cekung berfokus 10 cm. Jarak bayangannya adalah ...', '20 cm', ['10 cm', '30 cm', '6,7 cm'], '1/s′ = 1/f − 1/s = 1/10 − 1/20 = 1/20, sehingga s′ = 20 cm. Bayangan nyata, terbalik, dan sama besar.'],
+    ['optik-geometri', 'Sebuah lensa memiliki jarak fokus 50 cm. Kekuatan lensanya adalah ...', '2 dioptri', ['0,5 dioptri', '5 dioptri', '50 dioptri'], 'P = 1/f dengan f dalam meter: 1 / 0,5 = 2 dioptri.'],
+    ['optik-geometri', 'Cahaya dari udara masuk ke air dengan sudut datang tertentu. Cahaya dibiaskan ...', 'mendekati garis normal', ['menjauhi garis normal', 'sejajar garis normal', 'tidak dibelokkan'], 'Air lebih rapat optik dari udara, sehingga sinar membelok mendekati garis normal.'],
+    ['optik-geometri', 'Serat optik dapat menyalurkan cahaya karena memanfaatkan ...', 'pemantulan sempurna', ['difraksi', 'polarisasi', 'dispersi'], 'Cahaya terus dipantulkan sempurna di dinding dalam serat karena sudut datangnya melebihi sudut kritis.'],
+    ['optik-geometri', 'Penderita miopia (rabun jauh) dibantu dengan kacamata berlensa ...', 'cekung', ['cembung', 'datar', 'silinder'], 'Lensa cekung menyebarkan sinar sehingga bayangan jatuh tepat di retina, bukan di depannya.'],
+
+    /* ---- listrik statis ---- */
+    ['listrik-statis', 'Dua muatan sejenis akan ...', 'tolak-menolak', ['tarik-menarik', 'saling menetralkan tanpa gaya', 'tidak berinteraksi'], 'Muatan sejenis tolak-menolak, muatan berlainan jenis tarik-menarik.'],
+    ['listrik-statis', 'Jarak antara dua muatan dijadikan dua kali semula. Gaya Coulomb menjadi ...', '¼ kali semula', ['½ kali semula', '2 kali semula', '4 kali semula'], 'F sebanding dengan 1/r². Jarak 2 kali berarti gaya 1/4 kali.'],
+    ['listrik-statis', 'Dua muatan masing-masing 1 μC (10⁻⁶ C) berjarak 3 cm (k = 9 × 10⁹ N·m²/C²). Besar gaya Coulomb adalah ...', '10 N', ['3 N', '30 N', '100 N'], 'F = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / (0,03)² = 9 × 10⁻³ / 9 × 10⁻⁴ = 10 N.'],
+    ['listrik-statis', 'Penggaris plastik yang digosok kain wol menjadi bermuatan negatif karena ...', 'menerima elektron', ['kehilangan elektron', 'menerima proton', 'kehilangan proton'], 'Yang berpindah adalah elektron. Benda yang kelebihan elektron bermuatan negatif.'],
+    ['listrik-statis', 'Kapasitor 2 μF dihubungkan ke tegangan 10 V. Muatan yang tersimpan adalah ...', '20 μC', ['0,2 μC', '5 μC', '12 μC'], 'Q = C · V = 2 μF × 10 V = 20 μC.']
   ].map((r) => ({ t: r[0], q: r[1], a: r[2], w: r[3], e: r[4] }));
 
   const shuffle = (a) => {

@@ -179,11 +179,11 @@
     if (KF.cleanup) { try { KF.cleanup(); } catch (e) { console.error(e); } KF.cleanup = null; }
     const root = document.getElementById('view');
     root.innerHTML = '';
-    const r = KF.ramp(vid);
+    const r = KF.ramp(vid) || (view.nav && KF.ramp(view.nav));
     document.documentElement.style.setProperty('--hue', r ? r[2] : '#d92d3f');
     document.documentElement.style.setProperty('--on', r ? r[3] : '#ffffff');
     document.title = (view.title ? view.title + ' | ' : '') + 'KimFis Lab';
-    highlight(vid);
+    highlight(view.nav || vid);
     try {
       KF.cleanup = view.render(root, param) || null;
     } catch (e) {

@@ -332,6 +332,7 @@
               <h1>Materi bacaan</h1>
               <p>Ringkasan materi SMA dengan bahasa sederhana, disusun mengikuti topik buku teks dan modul kuliah dasar. Tiap materi terhubung ke simulator yang cocok dan memuat rujukan bacaan lanjutan.</p>
             </header>
+            <p style="margin:0 0 14px"><a href="#/video">Lebih suka menonton? Lihat channel YouTube pilihan untuk belajar kimia dan fisika.</a></p>
             <div class="field search" style="max-width:380px;margin:6px 0 0"><label for="q">Cari materi</label><input type="search" id="q" autocomplete="off"></div>
             <div id="lst"></div>
           </div>`;
@@ -362,7 +363,9 @@
             ${art.body}
             <div class="try"><p>Praktik langsung: ${art.sim[1]}.</p><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/${art.sim[0]}" style="background:${r ? r[2] : 'var(--hue)'};color:${r ? r[3] : '#fff'}">Buka simulator</a>${KF.hasQuiz && KF.hasQuiz(art.id) ? `<a class="btn line sm" href="#/kuis/${art.id}">Kuis materi ini</a>` : ''}</span></div>
             <h2>Bacaan lanjutan</h2>
-            <ul class="src">${art.src.map((k) => `<li><a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${S[k][0]}</a></li>`).join('')}</ul>
+            <ul class="src">${art.src.map((k) => { const s = Array.isArray(k) ? k : S[k]; return `<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${s[0]}</a></li>`; }).join('')}</ul>
+            <h2>Belajar lewat video</h2>
+            <p style="margin:0">Cari penjelasan bergambar tentang topik ini: <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(art.title + ' SMA')}" target="_blank" rel="noopener noreferrer">hasil pencarian YouTube</a>. Daftar channel pilihan ada di halaman <a href="#/video">Video belajar</a>.</p>
             <p style="font-size:.9rem;color:var(--ink-2)">Ringkasan ini ditulis ulang untuk keperluan belajar. Untuk penjelasan dan latihan soal yang lebih lengkap, buka rujukan di atas.</p>
             <nav class="pn" aria-label="Materi lain">${prev ? `<a href="#/materi/${prev.id}">Sebelumnya: ${prev.title}</a>` : '<span></span>'}${next ? `<a href="#/materi/${next.id}" style="text-align:right">Berikutnya: ${next.title}</a>` : ''}</nav>
           </article>

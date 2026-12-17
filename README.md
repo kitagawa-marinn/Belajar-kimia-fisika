@@ -16,7 +16,7 @@ Website belajar kimia dan fisika dengan sembilan simulator 3D (HTML, CSS, JavaSc
 - Gerak parabola (gravitasi planet, hambatan udara), ayunan & pegas, bidang miring & gaya, rangkaian listrik seri/paralel, gelombang (transversal, longitudinal, superposisi, berdiri).
 
 **Materi bacaan**
-- 14 materi ringkas (Kurikulum Merdeka) dengan rumus, tautan ke simulasi, dan rujukan bacaan lanjutan.
+- 22 materi ringkas dan satu materi penghubung, kuis 100+ soal, dan halaman video belajar (Kurikulum Merdeka) dengan rumus, tautan ke simulasi, dan rujukan bacaan lanjutan.
 
 ## Struktur
 
