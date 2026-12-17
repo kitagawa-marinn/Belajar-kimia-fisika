@@ -3,32 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KimFis Lab — Belajar Kimia &amp; Fisika Interaktif</title>
-<meta name="description" content="Website belajar kimia dan fisika: simulator campuran zat, tabel periodik, titrasi, gas ideal, gerak parabola, ayunan, rangkaian listrik, gelombang, dan materi bacaan.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%97%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>KimFis Lab: belajar kimia dan fisika lewat simulasi 3D</title>
+<meta name="description" content="Simulator 3D untuk belajar kimia dan fisika: campuran zat, titrasi, tabel periodik, gas ideal, gerak parabola, ayunan, bidang miring, rangkaian listrik, dan gelombang, lengkap dengan materi bacaan.">
+<meta name="theme-color" content="#f1f3f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23142030'/%3E%3Crect x='4' y='4' width='6' height='24' fill='%23d92d3f'/%3E%3Crect x='10' y='4' width='6' height='24' fill='%23f2a81d'/%3E%3Crect x='16' y='4' width='6' height='24' fill='%2335a05a'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%236a43b8'/%3E%3C/svg%3E">
+<link rel="preload" href="css/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <button id="menuBtn" aria-label="Buka atau tutup menu" aria-expanded="false">☰</button>
-  <a class="brand" href="#/">⚗️ <span>KimFis Lab</span></a>
+<header class="strip">
+  <div class="strip-in">
+    <a class="mark" href="#/">KimFis Lab</a>
+    <nav class="ramp" id="ramp" aria-label="Simulasi dan materi"></nav>
+  </div>
 </header>
-<div class="layout">
-  <nav id="sidebar" aria-label="Navigasi utama"></nav>
-  <main id="view" tabindex="-1"></main>
-</div>
-<footer>
-  KimFis Lab — simulasi bersifat penyederhanaan untuk belajar, bukan pengganti praktikum di laboratorium.<br>
-  Ringkasan materi ditulis ulang dengan bahasa sendiri; rujukan bacaan ada di akhir tiap materi.
+<main id="view" tabindex="-1"></main>
+<footer class="site">
+  <div class="wrap">
+    <p>Simulasi disederhanakan untuk belajar, bukan pengganti praktikum di laboratorium. Konsentrasi larutan dianggap 1 M dan perubahan suhu hanya perkiraan.</p>
+    <p>Ringkasan materi ditulis ulang dengan bahasa sendiri. Rujukan bacaan lanjutan ada di akhir tiap materi.</p>
+  </div>
 </footer>
 
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/OrbitControls.js"></script>
 <script src="js/app.js"></script>
+<script src="js/kit3d.js"></script>
 <script src="js/chem-mixer.js"></script>
-<script src="js/periodic.js"></script>
 <script src="js/titration.js"></script>
+<script src="js/periodic.js"></script>
 <script src="js/gas.js"></script>
-<script src="js/physics.js"></script>
+<script src="js/phys-proyektil.js"></script>
+<script src="js/phys-ayunan.js"></script>
+<script src="js/phys-gaya.js"></script>
+<script src="js/phys-listrik.js"></script>
+<script src="js/phys-gelombang.js"></script>
 <script src="js/materi.js"></script>
+<script src="js/home.js"></script>
 <script>KF.start();</script>
 </body>
 </html>

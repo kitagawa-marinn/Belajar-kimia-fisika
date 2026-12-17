@@ -25,7 +25,7 @@
   const ARTICLES = [
     /* ------------------------------ KIMIA ------------------------------ */
     {
-      id: 'materi-zat', sub: 'kimia', title: 'Materi dan Perubahannya', ic: '🧊', time: 5, sim: ['campuran', 'Coba simulator campuran zat'],
+      id: 'materi-zat', sub: 'kimia', title: 'Materi dan Perubahannya', time: 5, sim: ['campuran', 'Coba simulator campuran zat'],
       sum: 'Zat murni, campuran, dan perbedaan perubahan fisika dengan perubahan kimia.',
       body: `
 <h2>Apa itu materi?</h2>
@@ -46,7 +46,7 @@
       src: ['ut', 'rg10', 'bseX']
     },
     {
-      id: 'struktur-atom', sub: 'kimia', title: 'Struktur Atom', ic: '⚛️', time: 6, sim: ['periodik', 'Lihat konfigurasi elektron di tabel periodik'],
+      id: 'struktur-atom', sub: 'kimia', title: 'Struktur Atom', time: 6, sim: ['periodik', 'Lihat konfigurasi elektron di tabel periodik'],
       sum: 'Proton, neutron, elektron, nomor atom, nomor massa, isotop, dan konfigurasi elektron.',
       body: `
 <h2>Partikel penyusun atom</h2>
@@ -54,7 +54,7 @@
 <ul>
 <li><b>Nomor atom (Z)</b> = jumlah proton. Pada atom netral, jumlah elektron sama dengan jumlah proton.</li>
 <li><b>Nomor massa (A)</b> = proton + neutron.</li>
-<li>Notasi atom: <code>ᴬ_Z X</code>. Jumlah neutron = A − Z.</li>
+<li>Notasi atom: <code><sup>A</sup><sub>Z</sub>X</code>. Jumlah neutron = A − Z.</li>
 <li><b>Isotop</b>: atom unsur sama (Z sama) dengan jumlah neutron berbeda, misalnya ¹²C dan ¹⁴C.</li>
 <li><b>Ion</b>: atom yang melepas elektron (kation, positif) atau menerima elektron (anion, negatif).</li>
 </ul>
@@ -67,7 +67,7 @@
       src: ['bseX', 'kemdik', 'rg10', 'ut']
     },
     {
-      id: 'tabel-periodik', sub: 'kimia', title: 'Sistem dan Sifat Periodik Unsur', ic: '🗂️', time: 6, sim: ['periodik', 'Buka tabel periodik interaktif'],
+      id: 'tabel-periodik', sub: 'kimia', title: 'Sistem dan Sifat Periodik Unsur', time: 6, sim: ['periodik', 'Buka tabel periodik interaktif'],
       sum: 'Golongan, periode, serta pola jari-jari atom, energi ionisasi, afinitas elektron, dan keelektronegatifan.',
       body: `
 <h2>Dasar penyusunan</h2>
@@ -88,7 +88,7 @@
       src: ['bseX', 'rg11', 'ut', 'kemdik']
     },
     {
-      id: 'ikatan-kimia', sub: 'kimia', title: 'Ikatan Kimia', ic: '🔗', time: 6, sim: ['campuran', 'Lihat senyawa ion terbentuk di simulator'],
+      id: 'ikatan-kimia', sub: 'kimia', title: 'Ikatan Kimia', time: 6, sim: ['campuran', 'Lihat senyawa ion terbentuk di simulator'],
       sum: 'Ikatan ion, kovalen, kovalen koordinasi, logam, kepolaran, dan gaya antarmolekul.',
       body: `
 <h2>Mengapa atom berikatan?</h2>
@@ -107,7 +107,7 @@
       src: ['kemdik', 'bseX', 'rg11', 'mami']
     },
     {
-      id: 'stoikiometri', sub: 'kimia', title: 'Hukum Dasar Kimia dan Stoikiometri', ic: '⚖️', time: 7, sim: ['campuran', 'Lihat pereaksi pembatas di simulator'],
+      id: 'stoikiometri', sub: 'kimia', title: 'Hukum Dasar Kimia dan Stoikiometri', time: 7, sim: ['campuran', 'Lihat pereaksi pembatas di simulator'],
       sum: 'Hukum Lavoisier dan Proust, konsep mol, massa molar, dan pereaksi pembatas.',
       body: `
 <h2>Hukum-hukum dasar</h2>
@@ -125,7 +125,7 @@
       src: ['bseX', 'rg11', 'ut']
     },
     {
-      id: 'asam-basa', sub: 'kimia', title: 'Asam, Basa, dan pH', ic: '🧪', time: 7, sim: ['titrasi', 'Coba titrasi asam–basa'],
+      id: 'asam-basa', sub: 'kimia', title: 'Asam, Basa, dan pH', time: 7, sim: ['titrasi', 'Coba titrasi asam–basa'],
       sum: 'Teori asam basa, kekuatan asam, perhitungan pH, indikator, netralisasi, dan titrasi.',
       body: `
 <h2>Teori asam basa</h2>
@@ -147,7 +147,7 @@
       src: ['qAB', 'qInd', 'gInd', 'bseXI', 'rg11']
     },
     {
-      id: 'reaksi-kimia', sub: 'kimia', title: 'Jenis Reaksi Kimia dan Termokimia', ic: '🔥', time: 6, sim: ['campuran', 'Amati reaksi di simulator'],
+      id: 'reaksi-kimia', sub: 'kimia', title: 'Jenis Reaksi Kimia dan Termokimia', time: 6, sim: ['campuran', 'Amati reaksi di simulator'],
       sum: 'Reaksi pengendapan, pembentukan gas, redoks, pergeseran logam, dan perubahan kalor.',
       body: `
 <h2>Jenis reaksi dalam larutan</h2>
@@ -170,7 +170,7 @@
 
     /* ------------------------------ FISIKA ------------------------------ */
     {
-      id: 'kinematika', sub: 'fisika', title: 'Kinematika: GLB, GLBB, dan Parabola', ic: '🏃', time: 7, sim: ['proyektil', 'Coba simulasi gerak parabola'],
+      id: 'kinematika', sub: 'fisika', title: 'Kinematika: GLB, GLBB, dan Parabola', time: 7, sim: ['proyektil', 'Coba simulasi gerak parabola'],
       sum: 'Posisi, kecepatan, percepatan, gerak lurus, jatuh bebas, dan gerak peluru.',
       body: `
 <h2>Besaran gerak</h2>
@@ -185,7 +185,7 @@
       src: ['itb', 'uad', 'sar', 'qFis']
     },
     {
-      id: 'newton', sub: 'fisika', title: 'Hukum Newton dan Gaya Gesek', ic: '🍎', time: 7, sim: ['gaya', 'Coba bidang miring dan gaya'],
+      id: 'newton', sub: 'fisika', title: 'Hukum Newton dan Gaya Gesek', time: 7, sim: ['gaya', 'Coba bidang miring dan gaya'],
       sum: 'Tiga hukum Newton, berat dan gaya normal, gesekan statis dan kinetis, bidang miring.',
       body: `
 <h2>Tiga hukum Newton</h2>
@@ -208,7 +208,7 @@
       src: ['itb', 'uin', 'uad']
     },
     {
-      id: 'usaha-energi', sub: 'fisika', title: 'Usaha dan Energi', ic: '⚡', time: 6, sim: ['ayunan', 'Lihat pertukaran energi pada ayunan'],
+      id: 'usaha-energi', sub: 'fisika', title: 'Usaha dan Energi', time: 6, sim: ['ayunan', 'Lihat pertukaran energi pada ayunan'],
       sum: 'Usaha, energi kinetik dan potensial, kekekalan energi mekanik, serta daya.',
       body: `
 <h2>Usaha</h2>
@@ -227,7 +227,7 @@
       src: ['itb', 'sar', 'uin']
     },
     {
-      id: 'getaran', sub: 'fisika', title: 'Getaran Harmonik Sederhana', ic: '🪀', time: 5, sim: ['ayunan', 'Coba ayunan dan pegas'],
+      id: 'getaran', sub: 'fisika', title: 'Getaran Harmonik Sederhana', time: 5, sim: ['ayunan', 'Coba ayunan dan pegas'],
       sum: 'Periode dan frekuensi, bandul sederhana, sistem pegas–massa, dan energi getaran.',
       body: `
 <h2>Besaran getaran</h2>
@@ -243,7 +243,7 @@
       src: ['sar', 'bam', 'uin']
     },
     {
-      id: 'gelombang-bunyi', sub: 'fisika', title: 'Gelombang dan Bunyi', ic: '🔊', time: 6, sim: ['gelombang', 'Coba simulasi gelombang'],
+      id: 'gelombang-bunyi', sub: 'fisika', title: 'Gelombang dan Bunyi', time: 6, sim: ['gelombang', 'Coba simulasi gelombang'],
       sum: 'Gelombang transversal dan longitudinal, v = λf, superposisi, gelombang berdiri, dan bunyi.',
       body: `
 <h2>Jenis gelombang</h2>
@@ -258,7 +258,7 @@
       src: ['uin', 'sar', 'qFis']
     },
     {
-      id: 'listrik-dinamis', sub: 'fisika', title: 'Listrik Dinamis dan Hukum Ohm', ic: '💡', time: 6, sim: ['listrik', 'Coba rangkaian seri dan paralel'],
+      id: 'listrik-dinamis', sub: 'fisika', title: 'Listrik Dinamis dan Hukum Ohm', time: 6, sim: ['listrik', 'Coba rangkaian seri dan paralel'],
       sum: 'Arus, tegangan, hambatan, hukum Ohm, rangkaian seri-paralel, serta daya listrik.',
       body: `
 <h2>Besaran listrik</h2>
@@ -279,7 +279,7 @@
       src: ['uin', 'qFis', 'uad']
     },
     {
-      id: 'suhu-kalor-gas', sub: 'fisika', title: 'Suhu, Kalor, dan Gas Ideal', ic: '🌡️', time: 6, sim: ['gas', 'Coba simulasi gas ideal'],
+      id: 'suhu-kalor-gas', sub: 'fisika', title: 'Suhu, Kalor, dan Gas Ideal', time: 6, sim: ['gas', 'Coba simulasi gas ideal'],
       sum: 'Skala suhu, kalor jenis, perubahan wujud, perpindahan kalor, dan persamaan gas ideal.',
       body: `
 <h2>Suhu dan kalor</h2>
@@ -294,7 +294,7 @@
       src: ['uin', 'bseXI', 'uad']
     },
     {
-      id: 'jembatan', sub: 'kimia-fisika', title: 'Kimia dan Fisika Bertemu: Gas, Energi, dan Kesetimbangan', ic: '🌉', time: 5, sim: ['gas', 'Buka simulasi gas ideal'],
+      id: 'jembatan', sub: 'kimia-fisika', title: 'Kimia dan Fisika Bertemu: Gas, Energi, dan Kesetimbangan', time: 5, sim: ['gas', 'Buka simulasi gas ideal'],
       sum: 'Bagaimana konsep mol, energi, dan suhu menghubungkan kedua ilmu ini.',
       body: `
 <h2>Satu dunia, dua sudut pandang</h2>
@@ -316,47 +316,57 @@
     }
   ];
 
-  const SUBS = { kimia: 'Kimia', fisika: 'Fisika', 'kimia-fisika': 'Kimia & Fisika' };
+  const SUBS = { kimia: 'Kimia', fisika: 'Fisika', 'kimia-fisika': 'Kimia dan fisika' };
+  const SUB_COL = { kimia: '#d92d3f', fisika: '#3558c4', 'kimia-fisika': '#12968f' };
   const byId = (id) => ARTICLES.find((a) => a.id === id);
+  KF.articles = ARTICLES;
 
   KF.register('materi', {
-    title: 'Materi Bacaan',
+    title: 'Materi bacaan',
     render(root, param) {
       const art = param && byId(param);
       if (!art) {
-        let q = '';
         root.innerHTML = `
-          <h1>📚 Materi Bacaan</h1>
-          <p class="lead">Ringkasan materi SMA yang disusun ulang dengan bahasa sederhana mengikuti topik pada buku teks dan modul kuliah dasar (rujukan di akhir tiap materi). Tiap materi terhubung ke simulasi yang relevan.</p>
-          <div class="row"><input type="search" id="q" placeholder="Cari materi…" aria-label="Cari materi" style="min-width:240px"></div>
-          <div id="lst"></div>`;
+          <div class="wrap">
+            <header class="sim-head">
+              <h1>Materi bacaan</h1>
+              <p>Ringkasan materi SMA dengan bahasa sederhana, disusun mengikuti topik buku teks dan modul kuliah dasar. Tiap materi terhubung ke simulator yang cocok dan memuat rujukan bacaan lanjutan.</p>
+            </header>
+            <div class="field search" style="max-width:380px;margin:6px 0 0"><label for="q">Cari materi</label><input type="search" id="q" autocomplete="off"></div>
+            <div id="lst"></div>
+          </div>`;
         const lst = root.querySelector('#lst');
+        let q = '';
         const draw = () => {
           const f = ARTICLES.filter((a) => !q || (a.title + ' ' + a.sum).toLowerCase().indexOf(q) >= 0);
           lst.innerHTML = Object.keys(SUBS).map((k) => {
             const items = f.filter((a) => a.sub === k);
             if (!items.length) return '';
-            return `<h2 class="sec">${SUBS[k]}</h2><div class="grid3">${items.map((a) =>
-              `<a class="tile" href="#/materi/${a.id}"><span class="ic">${a.ic}</span><b>${a.title}</b><span>${a.sum}</span><span class="tag" style="align-self:flex-start">${a.time} menit baca</span></a>`).join('')}</div>`;
-          }).join('') || '<p class="hint">Tidak ada materi yang cocok.</p>';
+            return `<div class="sec-title"><h2>${SUBS[k]}</h2></div>
+              <ol class="toc">${items.map((a) => `<li><a href="#/materi/${a.id}" style="--c:${SUB_COL[k]}"><span class="n">${ARTICLES.indexOf(a) + 1}</span><b>${a.title}</b><small>${a.time} menit</small><span class="sm">${a.sum}</span></a></li>`).join('')}</ol>`;
+          }).join('') || '<p class="note">Tidak ada materi yang cocok dengan kata itu. Coba kata kunci lain, misalnya "gaya" atau "asam".</p>';
         };
         root.querySelector('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
         draw();
         return;
       }
       const idx = ARTICLES.indexOf(art), prev = ARTICLES[idx - 1], next = ARTICLES[idx + 1];
+      const r = KF.ramp(art.sim[0]);
+      document.title = art.title + ' | KimFis Lab';
       root.innerHTML = `
-        <div class="crumbs"><a href="#/materi">Materi</a> › ${SUBS[art.sub]}</div>
-        <article class="article">
-          <h1>${art.ic} ${art.title}</h1>
-          <p class="hint">${art.time} menit baca</p>
-          ${art.body}
-          <div class="card" style="margin:20px 0"><b>Praktik langsung:</b> <a class="btn sm" href="#/${art.sim[0]}" style="margin-left:6px">${art.sim[1]} →</a></div>
-          <h2>Bacaan lanjutan</h2>
-          <ul class="src">${art.src.map((k) => `<li><a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${S[k][0]}</a></li>`).join('')}</ul>
-          <p class="hint">Ringkasan ini ditulis ulang untuk keperluan belajar. Untuk rincian dan latihan soal yang lebih lengkap, buka rujukan di atas.</p>
-          <div class="pn">${prev ? `<a class="btn ghost" href="#/materi/${prev.id}">← ${prev.title}</a>` : '<span></span>'}${next ? `<a class="btn ghost" href="#/materi/${next.id}">${next.title} →</a>` : ''}</div>
-        </article>`;
+        <div class="wrap">
+          <p class="crumbs"><a href="#/materi">Materi</a>, ${SUBS[art.sub]}</p>
+          <article class="article" style="--hue:${r ? r[2] : 'var(--hue)'}">
+            <h1>${art.title}</h1>
+            <p class="hint" style="margin:0 0 6px;color:var(--ink-2)">${art.time} menit baca</p>
+            ${art.body}
+            <div class="try"><p>Praktik langsung: ${art.sim[1]}.</p><a class="btn sm" href="#/${art.sim[0]}" style="background:${r ? r[2] : 'var(--hue)'};color:${r ? r[3] : '#fff'}">Buka simulator</a></div>
+            <h2>Bacaan lanjutan</h2>
+            <ul class="src">${art.src.map((k) => `<li><a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${S[k][0]}</a></li>`).join('')}</ul>
+            <p style="font-size:.9rem;color:var(--ink-2)">Ringkasan ini ditulis ulang untuk keperluan belajar. Untuk penjelasan dan latihan soal yang lebih lengkap, buka rujukan di atas.</p>
+            <nav class="pn" aria-label="Materi lain">${prev ? `<a href="#/materi/${prev.id}">Sebelumnya: ${prev.title}</a>` : '<span></span>'}${next ? `<a href="#/materi/${next.id}" style="text-align:right">Berikutnya: ${next.title}</a>` : ''}</nav>
+          </article>
+        </div>`;
     }
   });
 })();

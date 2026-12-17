@@ -1,4 +1,4 @@
-/* KimFis Lab — inti aplikasi: router, navigasi, dan fungsi bantu */
+/* KimFis Lab: inti aplikasi (router, pita indikator, fungsi bantu) */
 (function () {
   'use strict';
   const KF = (window.KF = { views: {}, util: {}, cleanup: null });
@@ -15,42 +15,57 @@
   U.mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
   U.rgba = (c, a) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a === undefined ? (c[3] === undefined ? 1 : c[3]) : a})`;
   U.niceStep = (range, target = 6) => {
-    const raw = range / target;
+    const raw = Math.max(range, 1e-9) / target;
     const p = Math.pow(10, Math.floor(Math.log10(raw)));
     const m = raw / p;
     return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
   };
-  U.arrow = (ctx, x1, y1, x2, y2, color, w = 2) => {
-    const len = Math.hypot(x2 - x1, y2 - y1);
-    if (len < 1) return;
-    const a = Math.atan2(y2 - y1, x2 - x1), hl = Math.min(10, len * 0.5);
-    ctx.save();
-    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
-    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
-    ctx.closePath(); ctx.fill(); ctx.restore();
-  };
-  U.roundRect = (ctx, x, y, w, h, r) => {
-    r = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
-  };
-  /* generator angka acak yang selalu sama untuk seed yang sama */
   U.rng = (seed) => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
+  U.hex2rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  U.C = { ink: '#142030', ink2: '#4d5b69', rule: '#cdd5d1', glass: '#ffffff', stage: '#e4e9e6' };
+  U.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  U.hue = () => getComputedStyle(document.documentElement).getPropertyValue('--hue').trim() || '#d92d3f';
 
-  /* kanvas responsif (tajam di layar HiDPI) */
+  /* subskrip dan superskrip Unicode → <sub>/<sup>, agar angka memakai font utama */
+  const SUBM = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const SUPM = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', 'ⁿ': 'n' };
+  const RE_SS = /[₀-₉]+|[⁰¹²³⁴-⁹⁺⁻ⁿ]+/;
+  const RE_SSG = /([₀-₉]+)|([⁰¹²³⁴-⁹⁺⁻ⁿ]+)/g;
+  U.typeset = (root) => {
+    if (!root) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const hits = [];
+    let n;
+    while ((n = w.nextNode())) {
+      if (RE_SS.test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) hits.push(n);
+    }
+    hits.forEach((node) => {
+      const frag = document.createDocumentFragment();
+      const s = node.nodeValue;
+      let last = 0, m;
+      RE_SSG.lastIndex = 0;
+      while ((m = RE_SSG.exec(s))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        const el = document.createElement(m[1] ? 'sub' : 'sup');
+        el.textContent = m[0].split('').map((c) => (m[1] ? SUBM[c] : SUPM[c])).join('');
+        frag.appendChild(el);
+        last = m.index + m[0].length;
+      }
+      if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  };
+  /* teks polos dari HTML hasil typeset tidak diperlukan; label kanvas memakai Unicode apa adanya */
+
+  /* kanvas 2D responsif untuk grafik */
   U.canvas = (parent, aspect) => {
     const wrap = document.createElement('div');
-    wrap.className = 'cv-wrap';
+    wrap.className = 'graph-wrap';
     const cv = document.createElement('canvas');
+    cv.className = 'graph';
     wrap.appendChild(cv);
     parent.appendChild(wrap);
-    const c = { cv, wrap, ctx: cv.getContext('2d'), W: 300, H: 300, aspect, onresize: null, ro: null };
+    const c = { cv, wrap, ctx: cv.getContext('2d'), W: 300, H: 200, aspect, ro: null };
     function resize() {
       const w = Math.max(160, wrap.clientWidth || 300);
       const h = Math.round(w * c.aspect);
@@ -59,18 +74,15 @@
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       c.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.W = w; c.H = h;
-      if (c.onresize) c.onresize();
     }
     resize();
     c.ro = new ResizeObserver(resize);
     c.ro.observe(wrap);
     c.destroy = () => c.ro.disconnect();
-    /* posisi pointer relatif terhadap kanvas */
-    c.pos = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (c.W / r.width), y: (e.clientY - r.top) * (c.H / r.height) }; };
     return c;
   };
 
-  /* loop animasi; mengembalikan fungsi penghenti */
+  /* loop animasi untuk kanvas 2D; mengembalikan fungsi penghenti */
   U.loop = (fn) => {
     let id, last = performance.now(), on = true;
     const f = (t) => {
@@ -84,135 +96,113 @@
     return () => { on = false; cancelAnimationFrame(id); };
   };
 
-  /* slider berlabel */
+  /* kontrol formulir */
   U.slider = (id, label, min, max, step, val, unit = '', dec = null) => {
     const d = dec !== null ? dec : (String(step).split('.')[1] || '').length;
-    return `<div class="srow"><label for="${id}">${label}</label>
-      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${unit}" data-dec="${d}">
-      <output for="${id}" id="${id}-o">${U.fmt(val, d)} ${unit}</output></div>`;
+    const p = ((val - min) / (max - min)) * 100;
+    return `<div class="field"><label for="${id}">${label}</label>
+      <output for="${id}" id="${id}-o">${U.fmt(val, d)} ${unit}</output>
+      <input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" data-unit="${unit}" data-dec="${d}" style="--p:${p}%"></div>`;
   };
+  U.select = (id, label, opts, val) => `<div class="field sel"><label for="${id}">${label}</label>
+      <select id="${id}">${opts.map((o) => `<option value="${o[0]}"${String(o[0]) === String(val) ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></div>`;
   U.bind = (root, cb) => {
     root.querySelectorAll('input[type=range]').forEach((inp) => {
       const out = root.querySelector('#' + inp.id + '-o');
-      const upd = () => { out.textContent = U.fmt(+inp.value, +inp.dataset.dec) + ' ' + inp.dataset.unit; };
+      const upd = () => {
+        const p = ((+inp.value - +inp.min) / (+inp.max - +inp.min)) * 100;
+        inp.style.setProperty('--p', p + '%');
+        if (out) out.textContent = U.fmt(+inp.value, +inp.dataset.dec) + ' ' + inp.dataset.unit;
+      };
       inp.addEventListener('input', () => { upd(); if (cb) cb(inp.id, +inp.value); });
     });
   };
   U.v = (root, id) => +root.querySelector('#' + id).value;
+  U.setSlider = (root, id, val) => {
+    const s = root.querySelector('#' + id);
+    s.value = val; s.dispatchEvent(new Event('input'));
+  };
 
   /* ---------- indikator asam–basa (dipakai di beberapa halaman) ---------- */
   U.indicators = {
-    pp:  { name: 'Fenolftalein (PP)', lo: 8.2, hi: 10.0, acid: [255, 255, 255, 0], base: [236, 64, 145, 0.95], acidName: 'tak berwarna', baseName: 'merah muda' },
-    mm:  { name: 'Metil merah', lo: 4.4, hi: 6.2, acid: [226, 50, 50, 0.9], base: [250, 215, 60, 0.9], acidName: 'merah', baseName: 'kuning' },
-    mo:  { name: 'Metil jingga', lo: 3.1, hi: 4.4, acid: [226, 70, 50, 0.9], base: [250, 175, 50, 0.9], acidName: 'merah', baseName: 'jingga–kuning' },
-    btb: { name: 'Bromtimol biru (BTB)', lo: 6.0, hi: 7.6, acid: [250, 222, 60, 0.9], base: [50, 100, 215, 0.9], acidName: 'kuning', baseName: 'biru' }
+    pp:  { name: 'Fenolftalein (PP)', lo: 8.2, hi: 10.0, acid: [255, 255, 255, 0], base: [226, 52, 128, 0.95], acidName: 'tak berwarna', baseName: 'merah muda' },
+    mm:  { name: 'Metil merah', lo: 4.4, hi: 6.2, acid: [220, 48, 48, 0.9], base: [250, 215, 60, 0.9], acidName: 'merah', baseName: 'kuning' },
+    mo:  { name: 'Metil jingga', lo: 3.1, hi: 4.4, acid: [222, 66, 46, 0.9], base: [250, 175, 50, 0.9], acidName: 'merah', baseName: 'jingga–kuning' },
+    btb: { name: 'Bromtimol biru (BTB)', lo: 6.0, hi: 7.6, acid: [250, 222, 60, 0.9], base: [40, 96, 214, 0.9], acidName: 'kuning', baseName: 'biru' }
   };
-  U.indColor = (ind, pH) => {
-    const t = U.clamp((pH - ind.lo) / (ind.hi - ind.lo), 0, 1);
-    return U.mix(ind.acid, ind.base, t);
-  };
-  const UNI = [[0, [230, 30, 40]], [2, [230, 40, 40]], [3, [240, 90, 40]], [4, [245, 140, 40]], [5, [245, 190, 40]], [6, [235, 225, 50]],
-    [7, [90, 190, 90]], [8, [50, 170, 150]], [9, [60, 120, 200]], [10, [80, 80, 190]], [11, [120, 70, 170]], [14, [140, 50, 150]]];
+  U.indColor = (ind, pH) => U.mix(ind.acid, ind.base, U.clamp((pH - ind.lo) / (ind.hi - ind.lo), 0, 1));
+  const UNI = [[0, [217, 45, 63]], [2, [217, 45, 63]], [3, [234, 100, 23]], [4, [242, 140, 30]], [5, [242, 190, 30]], [6, [220, 215, 40]],
+    [7, [64, 168, 90]], [8, [30, 150, 140]], [9, [40, 120, 190]], [10, [60, 90, 190]], [11, [100, 70, 175]], [14, [120, 50, 150]]];
   U.uniColor = (pH) => {
     pH = U.clamp(pH, 0, 14);
     for (let i = 1; i < UNI.length; i++) {
-      if (pH <= UNI[i][0]) {
-        const a = UNI[i - 1], b = UNI[i];
-        return U.mix(a[1], b[1], (pH - a[0]) / (b[0] - a[0]));
-      }
+      if (pH <= UNI[i][0]) { const a = UNI[i - 1], b = UNI[i]; return U.mix(a[1], b[1], (pH - a[0]) / (b[0] - a[0])); }
     }
     return UNI[UNI.length - 1][1];
   };
 
-  /* ---------- navigasi & router ---------- */
-  const NAV = [
-    { group: null, items: [['', 'Beranda', '🏠']] },
-    { group: 'Simulasi Kimia', items: [['campuran', 'Campuran Zat', '⚗️'], ['titrasi', 'Titrasi Asam–Basa', '🧪'], ['periodik', 'Tabel Periodik', '⚛️']] },
-    { group: 'Kimia & Fisika', items: [['gas', 'Gas Ideal', '🎈']] },
-    { group: 'Simulasi Fisika', items: [['proyektil', 'Gerak Parabola', '🎯'], ['ayunan', 'Ayunan & Pegas', '⏱️'], ['gaya', 'Bidang Miring & Gaya', '📐'], ['listrik', 'Rangkaian Listrik', '🔌'], ['gelombang', 'Gelombang', '🌊']] },
-    { group: 'Belajar', items: [['materi', 'Materi Bacaan', '📚']] }
+  /* ---------- pita indikator: navigasi ---------- */
+  const RAMP = [
+    ['campuran', 'Campuran zat', '#d92d3f', '#ffffff'],
+    ['titrasi', 'Titrasi', '#ea6417', '#142030'],
+    ['periodik', 'Tabel periodik', '#f2a81d', '#142030'],
+    ['gas', 'Gas ideal', '#a8c32d', '#142030'],
+    ['proyektil', 'Gerak parabola', '#35a05a', '#142030'],
+    ['ayunan', 'Ayunan dan pegas', '#12968f', '#142030'],
+    ['gaya', 'Bidang miring', '#1a78b4', '#ffffff'],
+    ['listrik', 'Rangkaian listrik', '#3558c4', '#ffffff'],
+    ['gelombang', 'Gelombang', '#6a43b8', '#ffffff'],
+    ['materi', 'Materi', '#142030', '#ffffff']
   ];
-  KF.NAV = NAV;
+  KF.RAMP = RAMP;
+  KF.ramp = (id) => RAMP.find((r) => r[0] === id);
 
   function buildNav() {
-    const nav = document.getElementById('sidebar');
-    nav.innerHTML = NAV.map((g) =>
-      (g.group ? `<h4>${g.group}</h4>` : '') +
-      g.items.map(([id, label, ic]) => `<a href="#/${id}" data-id="${id}"><span>${ic}</span>${label}</a>`).join('')
-    ).join('');
+    document.getElementById('ramp').innerHTML = RAMP.map(([id, label, c, t]) =>
+      `<a href="#/${id}" data-id="${id}" style="--c:${c};--t:${t}">${label}</a>`).join('');
   }
   function highlight(id) {
-    document.querySelectorAll('#sidebar a').forEach((a) => a.classList.toggle('on', a.dataset.id === id));
+    document.querySelectorAll('#ramp a').forEach((a) => {
+      if (a.dataset.id === id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
+      else a.removeAttribute('aria-current');
+    });
   }
 
   function route() {
-    const h = location.hash.replace(/^#\/?/, '');
-    const parts = h.split('/');
+    const parts = location.hash.replace(/^#\/?/, '').split('/');
     const id = parts[0] || '';
     const param = parts[1] || '';
-    const view = KF.views[id] || KF.views[''];
-    const vid = KF.views[id] ? id : '';
+    const known = !!KF.views[id];
+    const view = known ? KF.views[id] : KF.views[''];
+    const vid = known ? id : '';
     if (KF.cleanup) { try { KF.cleanup(); } catch (e) { console.error(e); } KF.cleanup = null; }
     const root = document.getElementById('view');
     root.innerHTML = '';
-    document.title = (view.title ? view.title + ' — ' : '') + 'KimFis Lab';
+    const r = KF.ramp(vid);
+    document.documentElement.style.setProperty('--hue', r ? r[2] : '#d92d3f');
+    document.documentElement.style.setProperty('--on', r ? r[3] : '#ffffff');
+    document.title = (view.title ? view.title + ' | ' : '') + 'KimFis Lab';
     highlight(vid);
     try {
       KF.cleanup = view.render(root, param) || null;
     } catch (e) {
       console.error(e);
-      root.innerHTML = '<div class="card">Terjadi kesalahan saat memuat halaman ini. Coba muat ulang.</div>';
+      root.innerHTML = '<div class="wrap"><p class="note warn">Halaman ini gagal dimuat. Muat ulang halaman, atau pilih simulasi lain dari pita di atas.</p></div>';
     }
+    U.typeset(root);
     window.scrollTo(0, 0);
-    document.body.classList.remove('nav-open');
-    const mb = document.getElementById('menuBtn');
-    if (mb) mb.setAttribute('aria-expanded', 'false');
   }
 
   KF.start = () => {
     buildNav();
-    const mb = document.getElementById('menuBtn');
-    mb.addEventListener('click', () => {
-      const open = document.body.classList.toggle('nav-open');
-      mb.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    /* sub/sup pada teks yang diperbarui dinamis (log, hasil hitungan) */
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; U.typeset(document.getElementById('view')); });
+    }).observe(document.getElementById('view'), { childList: true, subtree: true, characterData: true });
     window.addEventListener('hashchange', route);
     route();
   };
-
-  /* ---------- halaman beranda ---------- */
-  const TILES = [
-    ['campuran', '⚗️', 'Simulator Campuran Zat', 'Campurkan asam, basa, garam, dan logam. Lihat gelembung, endapan, perubahan warna, pH, dan suhu.'],
-    ['titrasi', '🧪', 'Titrasi Asam–Basa', 'Teteskan NaOH dari buret, amati kurva pH dan warna indikator.'],
-    ['periodik', '⚛️', 'Tabel Periodik Interaktif', '118 unsur dengan konfigurasi elektron, massa atom, dan sifat-sifatnya.'],
-    ['gas', '🎈', 'Gas Ideal', 'Ubah suhu, volume, dan jumlah mol; lihat tekanan dan gerak partikel.'],
-    ['proyektil', '🎯', 'Gerak Parabola', 'Atur kecepatan, sudut, tinggi, planet, dan hambatan udara.'],
-    ['ayunan', '⏱️', 'Ayunan & Pegas', 'Selidiki periode, energi, dan getaran harmonik sederhana.'],
-    ['gaya', '📐', 'Bidang Miring & Gaya', 'Hukum Newton, gaya normal, dan gesekan statis maupun kinetis.'],
-    ['listrik', '🔌', 'Rangkaian Listrik', 'Hukum Ohm, rangkaian seri dan paralel dengan arus yang mengalir.'],
-    ['gelombang', '🌊', 'Gelombang', 'Gelombang berjalan, bunyi, superposisi, dan gelombang berdiri.'],
-    ['materi', '📚', 'Materi Bacaan', '14 materi ringkas kimia & fisika lengkap dengan rumus dan rujukan.']
-  ];
-  KF.register('', {
-    title: '',
-    render(root) {
-      root.innerHTML = `
-        <section class="hero">
-          <h1>Belajar kimia &amp; fisika dengan <span style="color:var(--accent)">mencoba langsung</span></h1>
-          <p class="lead">Campurkan zat, ubah variabel, lalu lihat hasilnya seketika. Setiap simulasi dilengkapi materi bacaan agar kamu paham <em>mengapa</em> hasilnya begitu.</p>
-          <div class="row">
-            <a class="btn" href="#/campuran">⚗️ Mulai mencampur zat</a>
-            <a class="btn ghost" href="#/materi">📚 Baca materi</a>
-          </div>
-        </section>
-        <h2 class="sec">Pilih simulasi</h2>
-        <div class="grid3">${TILES.map(([id, ic, t, d]) => `<a class="tile" href="#/${id}"><span class="ic">${ic}</span><b>${t}</b><span>${d}</span></a>`).join('')}</div>
-        <h2 class="sec">Cara belajar yang disarankan</h2>
-        <div class="grid2">
-          <div class="card"><h3>1 · Baca dulu, ringkas saja</h3><p class="hint">Buka satu materi, lalu klik tombol “Coba simulasi” di dalamnya. Materi dan simulasi saling terhubung.</p></div>
-          <div class="card"><h3>2 · Buat prediksi sebelum menekan tombol</h3><p class="hint">Tebak dulu apa yang akan terjadi (warna? gas? endapan? suhu naik atau turun?), baru uji. Selisih tebakan dan hasil adalah bagian belajar yang paling berharga.</p></div>
-        </div>
-      `;
-    }
-  });
 })();

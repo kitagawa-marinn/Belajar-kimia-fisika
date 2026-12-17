@@ -1,6 +1,6 @@
 # KimFis Lab
 
-Website belajar kimia dan fisika interaktif (HTML, CSS, dan JavaScript murni, tanpa build).
+Website belajar kimia dan fisika dengan sembilan simulator 3D (HTML, CSS, JavaScript murni, dan three.js r128 yang disertakan di `js/vendor`, tanpa build).
 
 ## Isi
 
@@ -17,6 +17,13 @@ Website belajar kimia dan fisika interaktif (HTML, CSS, dan JavaScript murni, ta
 
 **Materi bacaan**
 - 14 materi ringkas (Kurikulum Merdeka) dengan rumus, tautan ke simulasi, dan rujukan bacaan lanjutan.
+
+## Struktur
+
+- `js/app.js`: router, pembantu UI, pita navigasi indikator pH.
+- `js/kit3d.js`: panggung three.js, bahan kaca dan cairan, label, panah, alat gelas.
+- `js/chem-mixer.js`, `titration.js`, `periodic.js`, `gas.js`, `phys-*.js`: satu berkas per simulator.
+- `js/home.js` dan `js/materi.js`: beranda dan materi bacaan.
 
 ## Menjalankan
 

@@ -1,32 +1,32 @@
-/* Simulator Campuran Zat — mesin reaksi sederhana berbasis mol dan pereaksi pembatas */
+/* Simulator Campuran Zat: mesin reaksi sederhana berbasis mol dan pereaksi pembatas, tampilan 3D */
 (function () {
   'use strict';
   const KF = window.KF, U = KF.util;
 
   /* ---------- data zat ----------
-     n nama · f rumus · ph fase · H/OH jumlah H⁺/OH⁻ kuat per mol · M massa molar (g/mol)
-     g kelompok di rak · amt mol per porsi · vol mL per porsi · col warna */
+     n nama, f rumus, ph fase, H/OH jumlah H⁺/OH⁻ kuat per mol, M massa molar (g/mol)
+     g kelompok di rak, amt mol per porsi, vol mL per porsi, col warna */
   const SP = {
-    hcl:     { n: 'Asam klorida', f: 'HCl', ph: 'aq', H: 1, M: 36.46, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M · asam kuat' },
-    h2so4:   { n: 'Asam sulfat', f: 'H₂SO₄', ph: 'aq', H: 2, M: 98.08, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M · asam kuat, melepas 2 H⁺' },
-    ch3cooh: { n: 'Asam asetat (cuka)', f: 'CH₃COOH', ph: 'aq', M: 60.05, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M · asam lemah (komponen cuka dapur)' },
-    naoh:    { n: 'Natrium hidroksida', f: 'NaOH', ph: 'aq', OH: 1, M: 40.0, g: 'Basa', amt: 0.01, vol: 10, tip: 'Larutan 1 M · basa kuat, korosif' },
-    nahco3:  { n: 'Soda kue', f: 'NaHCO₃', ph: 'aq', M: 84.01, g: 'Garam & larutan', amt: 0.01, vol: 0.5, tip: 'Padatan ≈ 0,84 g · larut dalam air' },
+    hcl:     { n: 'Asam klorida', f: 'HCl', ph: 'aq', H: 1, M: 36.46, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M, asam kuat' },
+    h2so4:   { n: 'Asam sulfat', f: 'H₂SO₄', ph: 'aq', H: 2, M: 98.08, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M, asam kuat, melepas 2 H⁺' },
+    ch3cooh: { n: 'Asam asetat (cuka)', f: 'CH₃COOH', ph: 'aq', M: 60.05, g: 'Asam', amt: 0.01, vol: 10, tip: 'Larutan 1 M, asam lemah (komponen cuka dapur)' },
+    naoh:    { n: 'Natrium hidroksida', f: 'NaOH', ph: 'aq', OH: 1, M: 40.0, g: 'Basa', amt: 0.01, vol: 10, tip: 'Larutan 1 M, basa kuat, korosif' },
+    nahco3:  { n: 'Soda kue', f: 'NaHCO₃', ph: 'aq', M: 84.01, g: 'Garam & larutan', amt: 0.01, vol: 0.5, tip: 'Padatan ≈ 0,84 g, larut dalam air' },
     na2co3:  { n: 'Natrium karbonat', f: 'Na₂CO₃', ph: 'aq', M: 105.99, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M (soda abu)' },
     nacl:    { n: 'Natrium klorida', f: 'NaCl', ph: 'aq', M: 58.44, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M (garam dapur)' },
-    cuso4:   { n: 'Tembaga(II) sulfat', f: 'CuSO₄', ph: 'aq', M: 159.61, g: 'Garam & larutan', amt: 0.01, vol: 10, col: [40, 120, 235], tint: 5, tip: 'Larutan 1 M · biru (terusi)' },
-    agno3:   { n: 'Perak nitrat', f: 'AgNO₃', ph: 'aq', M: 169.87, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M · menodai kulit', warn: true },
-    bacl2:   { n: 'Barium klorida', f: 'BaCl₂', ph: 'aq', M: 208.23, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: '⚠ Beracun (senyawa barium larut)', warn: true },
-    pbno3:   { n: 'Timbal(II) nitrat', f: 'Pb(NO₃)₂', ph: 'aq', M: 331.2, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: '⚠ Beracun (timbal)', warn: true },
+    cuso4:   { n: 'Tembaga(II) sulfat', f: 'CuSO₄', ph: 'aq', M: 159.61, g: 'Garam & larutan', amt: 0.01, vol: 10, col: [40, 120, 235], tint: 5, tip: 'Larutan 1 M, biru (terusi)' },
+    agno3:   { n: 'Perak nitrat', f: 'AgNO₃', ph: 'aq', M: 169.87, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M, menodai kulit', warn: true },
+    bacl2:   { n: 'Barium klorida', f: 'BaCl₂', ph: 'aq', M: 208.23, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Beracun (senyawa barium larut)', warn: true },
+    pbno3:   { n: 'Timbal(II) nitrat', f: 'Pb(NO₃)₂', ph: 'aq', M: 331.2, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Beracun (timbal)', warn: true },
     ki:      { n: 'Kalium iodida', f: 'KI', ph: 'aq', M: 166.0, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M' },
-    fecl3:   { n: 'Besi(III) klorida', f: 'FeCl₃', ph: 'aq', M: 162.2, g: 'Garam & larutan', amt: 0.01, vol: 10, col: [214, 156, 38], tint: 4, tip: 'Larutan 1 M · kuning kecokelatan, asam' },
+    fecl3:   { n: 'Besi(III) klorida', f: 'FeCl₃', ph: 'aq', M: 162.2, g: 'Garam & larutan', amt: 0.01, vol: 10, col: [214, 156, 38], tint: 4, tip: 'Larutan 1 M, kuning kecokelatan, asam' },
     kscn:    { n: 'Kalium tiosianat', f: 'KSCN', ph: 'aq', M: 97.18, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M' },
-    h2o2:    { n: 'Hidrogen peroksida', f: 'H₂O₂', ph: 'aq', M: 34.01, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M (≈ 3%) · pemutih ringan' },
+    h2o2:    { n: 'Hidrogen peroksida', f: 'H₂O₂', ph: 'aq', M: 34.01, g: 'Garam & larutan', amt: 0.01, vol: 10, tip: 'Larutan 1 M (≈ 3%), pemutih ringan' },
     zn:      { n: 'Seng', f: 'Zn', ph: 's', M: 65.38, g: 'Logam & padatan', amt: 0.01, vol: 0.2, col: [150, 158, 172], tip: 'Butiran ≈ 0,65 g' },
     mg:      { n: 'Magnesium', f: 'Mg', ph: 's', M: 24.31, g: 'Logam & padatan', amt: 0.01, vol: 0.2, col: [200, 206, 214], tip: 'Pita ≈ 0,24 g' },
-    caco3:   { n: 'Kapur / marmer', f: 'CaCO₃', ph: 's', M: 100.09, g: 'Logam & padatan', amt: 0.01, vol: 0.3, col: [236, 236, 230], tip: 'Serbuk ≈ 1,0 g · tak larut dalam air' },
-    pp:      { n: 'Fenolftalein', f: 'PP', ph: 'aq', M: 318.3, g: 'Indikator', amt: 0.00002, vol: 0.3, ind: 'pp', tip: 'Beberapa tetes · tak berwarna → merah muda (pH 8,2–10)' },
-    uni:     { n: 'Indikator universal', f: 'Univ.', ph: 'aq', M: 0, g: 'Indikator', amt: 0.00002, vol: 0.3, ind: 'uni', tip: 'Beberapa tetes · warna berubah sesuai pH' },
+    caco3:   { n: 'Kapur / marmer', f: 'CaCO₃', ph: 's', M: 100.09, g: 'Logam & padatan', amt: 0.01, vol: 0.3, col: [236, 236, 230], tip: 'Serbuk ≈ 1,0 g, tak larut dalam air' },
+    pp:      { n: 'Fenolftalein', f: 'PP', ph: 'aq', M: 318.3, g: 'Indikator', amt: 0.00002, vol: 0.3, ind: 'pp', tip: 'Beberapa tetes, tak berwarna → merah muda (pH 8,2–10)' },
+    uni:     { n: 'Indikator universal', f: 'Univ.', ph: 'aq', M: 0, g: 'Indikator', amt: 0.00002, vol: 0.3, ind: 'uni', tip: 'Beberapa tetes, warna berubah sesuai pH' },
 
     /* ---- hasil reaksi ---- */
     h2o:    { n: 'Air', f: 'H₂O', ph: 'l', M: 18.02 },
@@ -183,116 +183,260 @@
     return [col[0], col[1], col[2], a];
   }
 
-  /* ---------- tampilan ---------- */
+  
+  /* ---------- tampilan 3D ---------- */
+  const K = KF.k3, T = window.THREE;
+
+  function dotTexture() {
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 32;
+    const g = cv.getContext('2d');
+    g.beginPath(); g.arc(16, 16, 14, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+    return new T.CanvasTexture(cv);
+  }
+
   KF.register('campuran', {
-    title: 'Simulator Campuran Zat',
+    title: 'Campuran zat',
     render(root) {
       const groups = ['Asam', 'Basa', 'Garam & larutan', 'Logam & padatan', 'Indikator'];
       const shelf = groups.map((g) => {
         const ids = Object.keys(SP).filter((id) => SP[id].g === g);
-        return `<h3>${g}</h3><div class="items">${ids.map((id) =>
+        return `<h3>${g}</h3><div class="chips">${ids.map((id) =>
           `<button class="chem${SP[id].warn ? ' warn' : ''}" data-id="${id}" title="${SP[id].tip}"><b>${SP[id].f}</b><span>${SP[id].n}</span></button>`).join('')}</div>`;
       }).join('');
+      const scale = Array.from({ length: 14 }, (_, i) => `<i style="--c:${U.rgba(U.uniColor(i + 0.5), 1)}"></i>`).join('');
 
-      root.innerHTML = `
-        <h1>⚗️ Simulator Campuran Zat</h1>
-        <p class="lead">Klik bahan untuk menuangkan satu porsi ke gelas kimia (1 porsi larutan = 10 mL 1 M, setara 0,01 mol). Mesin reaksi menghitung pereaksi pembatas, gas yang lepas, endapan, pH, dan perkiraan suhu.</p>
-        <div class="sim-grid">
-          <section class="card">
-            <div id="cvhost"></div>
-            <div class="readouts">
-              <div class="stat"><span>pH larutan</span><b id="r-ph">–</b></div>
-              <div class="stat"><span>Suhu (perkiraan)</span><b id="r-t">25,0 °C</b></div>
-              <div class="stat"><span>Volume</span><b id="r-v">0 mL</b></div>
-            </div>
-            <div class="phbar" id="phbar" aria-hidden="true"><i style="left:50%"></i></div>
-            <div class="row">
-              <button class="btn ghost" id="b-water">💧 + Air 10 mL</button>
-              <button class="btn danger" id="b-reset">🗑 Kosongkan gelas</button>
-            </div>
-          </section>
-          <section class="card shelf">
-            <h2>Rak bahan</h2>
-            ${shelf}
-            <h3>Eksperimen cepat</h3>
-            <div class="chips" id="presets">${PRESETS.map((p, i) => `<button class="chip" data-i="${i}" title="${p[2]}">${p[0]}</button>`).join('')}</div>
-          </section>
+      root.innerHTML = `<div class="wrap">
+        <div class="sim-head">
+          <h1>Campuran zat</h1>
+          <p>Tuang bahan ke gelas kimia dan lihat apa yang terjadi: gas, endapan, perubahan warna, pH, dan suhu dihitung dari jumlah mol dan pereaksi pembatas.</p>
         </div>
-        <div class="grid2">
-          <section class="card"><h2>Isi gelas</h2><div id="contents"><p class="hint">Gelas masih kosong.</p></div></section>
-          <section class="card"><h2>Catatan reaksi</h2><div id="log"><p class="hint">Tuang bahan untuk memulai. Catatan terbaru ada di atas.</p></div></section>
+        <div class="sim">
+          <div>
+            <div class="stage" id="stage"></div>
+            <dl class="datarow">
+              <div><dt>pH larutan</dt><dd id="r-ph">–</dd></div>
+              <div><dt>Suhu, perkiraan</dt><dd id="r-t">25,0<small>°C</small></dd></div>
+              <div><dt>Volume</dt><dd id="r-v">0<small>mL</small></dd></div>
+            </dl>
+            <div class="phscale" aria-hidden="true">${scale}<b id="phmark" style="left:50%"></b></div>
+            <div class="phnum" aria-hidden="true"><span>0</span><span>7</span><span>14</span></div>
+          </div>
+          <aside class="panel">
+            <section class="shelf">
+              <h2>Rak bahan</h2>
+              <p>Satu klik menuang satu porsi: 10 mL larutan 1 M, setara 0,01 mol.</p>
+              ${shelf}
+            </section>
+            <section>
+              <h2>Eksperimen cepat</h2>
+              <div class="chips" id="presets">${PRESETS.map((p, i) => `<button class="chip" data-i="${i}" title="${p[2]}">${p[0]}</button>`).join('')}</div>
+            </section>
+            <section>
+              <h2>Gelas</h2>
+              <div class="row">
+                <button class="btn line sm" id="b-water">Tambah air 10 mL</button>
+                <button class="btn line sm" id="b-reset">Kosongkan gelas</button>
+              </div>
+              <label class="check"><input type="checkbox" id="stir"> Aduk dengan pengaduk magnet</label>
+            </section>
+          </aside>
         </div>
-        <section class="card note">⚠️ Ini simulasi yang disederhanakan: konsentrasi dianggap 1 M, volume dianggap aditif, dan perubahan suhu hanya perkiraan kasar. Beberapa bahan (timbal, barium, perak, basa kuat) berbahaya di dunia nyata — jangan menirukannya tanpa pengawasan guru di laboratorium.</section>
-      `;
+        <div class="below">
+          <section><h2>Isi gelas</h2><div id="contents"><p>Gelas masih kosong.</p></div></section>
+          <section><h2>Catatan reaksi</h2><div id="log"><p>Tuang bahan untuk memulai. Catatan terbaru ada di atas.</p></div></section>
+        </div>
+        <p class="note warn">Simulasi ini disederhanakan: konsentrasi dianggap 1 M, volume dianggap aditif, dan suhu hanya perkiraan kasar. Timbal, barium, perak, dan basa kuat berbahaya di dunia nyata. Jangan menirukannya tanpa pengawasan guru di laboratorium.</p>
+        <div class="next-read"><p>Belum paham pereaksi pembatas atau pH?</p><a class="btn line sm" href="#/materi/stoikiometri">Baca materi stoikiometri</a></div>
+      </div>`;
 
-      const c = U.canvas(root.querySelector('#cvhost'), 1.0);
-      let st = fresh();
-      let bubbles = [];
+      /* ----- panggung 3D ----- */
+      const S = K.stage(root.querySelector('#stage'), {
+        pos: [7.6, 6.2, 10.4], target: [0, 2.3, 0], minD: 6, maxD: 20, shadow: 6, floorY: -0.4,
+        label: 'Gelas kimia 3D di atas pengaduk magnet. Seret untuk memutar.'
+      });
+      const scene = S.scene;
+      const B = K.beaker();
+      const { ri, floor: flo, mL: mLv, R, H } = B.userData;
+      scene.add(B);
+
+      /* pelat pengaduk magnet */
+      const plate = new T.Mesh(new T.CylinderGeometry(2.75, 2.85, 0.4, 72), K.mat(0xf7f8f6, { roughness: 0.4 }));
+      plate.position.y = -0.2; plate.receiveShadow = true; plate.castShadow = true;
+      scene.add(plate);
+      const ringM = new T.Mesh(new T.RingGeometry(2.3, 2.4, 72), new T.MeshBasicMaterial({ color: 0x142030 }));
+      ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.003;
+      scene.add(ringM);
+      const knob = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.16, 24), K.mat(0x142030, { roughness: 0.5 }));
+      knob.rotation.x = Math.PI / 2; knob.position.set(0, -0.2, 2.86);
+      scene.add(knob);
+      const led = new T.Mesh(new T.SphereGeometry(0.06, 12, 8), new T.MeshBasicMaterial({ color: 0xb9c3be }));
+      led.position.set(0.8, -0.2, 2.82);
+      scene.add(led);
+
+      /* cairan */
+      const liqMat = K.liquid([205, 232, 245, 0.3]);
+      const liq = new T.Mesh(new T.CylinderGeometry(ri, ri, 1, 56, 1), liqMat);
+      liq.renderOrder = 1; liq.castShadow = true; liq.visible = false;
+      scene.add(liq);
+      const surf = new T.Mesh(new T.CircleGeometry(ri, 56), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.2, roughness: 0.05, depthWrite: false, envMapIntensity: 1.4 }));
+      surf.rotation.x = -Math.PI / 2; surf.renderOrder = 2; surf.visible = false;
+      scene.add(surf);
+
+      /* lapisan padatan di dasar */
+      const beds = [];
+      const chunkGeo = new T.IcosahedronGeometry(1, 0);
+      for (let i = 0; i < 4; i++) {
+        const body = new T.Mesh(new T.CylinderGeometry(ri - 0.02, ri - 0.02, 1, 48), K.mat(0xffffff, { roughness: 0.9 }));
+        body.visible = false; body.receiveShadow = true;
+        const chunks = K.instances(chunkGeo, K.mat(0xffffff, { roughness: 0.85 }), 110);
+        chunks.visible = false;
+        scene.add(body, chunks);
+        beds.push({ body, chunks, id: null, h: -1, y0: -1 });
+      }
+      function placeChunks(bed, id, y0, h) {
+        const metal = id === 'zn' || id === 'mg' || id === 'cu';
+        const rnd = U.rng(id.length * 977 + id.charCodeAt(0) * 31);
+        for (let i = 0; i < 110; i++) {
+          const r = Math.sqrt(rnd()) * (ri - 0.14), a = rnd() * K.TAU;
+          const s = metal ? 0.1 + rnd() * 0.14 : 0.04 + rnd() * 0.07;
+          K.setInst(bed.chunks, i, Math.cos(a) * r, y0 + h + (rnd() - 0.5) * 0.06, Math.sin(a) * r, s);
+        }
+        bed.chunks.instanceMatrix.needsUpdate = true;
+      }
+
+      /* gelembung gas */
+      const NB = 320;
+      const bubMat = new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.05, depthWrite: false, envMapIntensity: 1.6 });
+      const bubMesh = K.instances(new T.SphereGeometry(1, 10, 8), bubMat, NB);
+      bubMesh.renderOrder = 3;
+      scene.add(bubMesh);
+      const bub = Array.from({ length: NB }, () => ({ on: false, x: 0, y: 0, z: 0, vy: 0, r: 0.05, ph: 0, pop: 0 }));
       let spawnAcc = 0;
+
+      /* endapan melayang */
+      const NS = 380;
+      const sPos = new Float32Array(NS * 3);
+      const susp = [];
+      const srnd = U.rng(4242);
+      for (let i = 0; i < NS; i++) {
+        const r = Math.sqrt(srnd()) * (ri - 0.1), a = srnd() * 6.2832;
+        susp.push({ r, a, y: srnd(), v: 0.18 + srnd() * 0.3 });
+      }
+      const sGeo = new T.BufferGeometry();
+      sGeo.setAttribute('position', new T.BufferAttribute(sPos, 3));
+      const dotTex = dotTexture();
+      const sMat = new T.PointsMaterial({ size: 0.09, map: dotTex, transparent: true, opacity: 0, depthWrite: false, alphaTest: 0.05 });
+      const sPts = new T.Points(sGeo, sMat);
+      sPts.frustumCulled = false; sPts.renderOrder = 3;
+      scene.add(sPts);
+
+      /* aliran tuangan */
+      const streamMat = new T.MeshStandardMaterial({ color: 0xcde8f5, transparent: true, opacity: 0.85, roughness: 0.1, depthWrite: false });
+      const stream = new T.Mesh(new T.CylinderGeometry(0.075, 0.075, 1, 12), streamMat);
+      stream.visible = false; stream.renderOrder = 3;
+      scene.add(stream);
+      const grainPos = new Float32Array(24 * 3);
+      const grainGeo = new T.BufferGeometry();
+      grainGeo.setAttribute('position', new T.BufferAttribute(grainPos, 3));
+      const grainMat = new T.PointsMaterial({ size: 0.12, map: dotTex, transparent: true, depthWrite: false, alphaTest: 0.05 });
+      const grains = new T.Points(grainGeo, grainMat);
+      grains.frustumCulled = false; grains.visible = false;
+      scene.add(grains);
+      const topY = H + 2.4;
+
+      /* termometer */
+      const th = new T.Group();
+      th.position.set(0.75, 0.16, -0.7); th.rotation.z = -0.15;
+      const tube = new T.Mesh(new T.CylinderGeometry(0.075, 0.075, 5.2, 16), K.glass({ opacity: 0.35, color: 0xffffff }));
+      tube.position.y = 2.6; tube.renderOrder = 5;
+      const bulb = new T.Mesh(new T.SphereGeometry(0.14, 16, 12), K.mat(0xd92d3f, { roughness: 0.3 }));
+      bulb.position.y = 0.14;
+      const colm = new T.Mesh(new T.CylinderGeometry(0.036, 0.036, 1, 10), K.mat(0xd92d3f, { roughness: 0.3 }));
+      th.add(tube, bulb, colm);
+      for (let v = 0; v <= 100; v += 20) {
+        const tick = new T.Mesh(new T.BoxGeometry(0.2, 0.012, 0.012), K.mat(0x4d5b69));
+        tick.position.set(0.1, 0.4 + (v / 100) * 4.2, 0.06);
+        th.add(tick);
+      }
+      const tLab = K.label('25,0 °C', { h: 0.34, px: 52, color: '#142030', bg: 'rgba(255,255,255,0.88)' });
+      tLab.position.set(0, 5.75, 0);
+      th.add(tLab);
+      scene.add(th);
+
+      /* pengaduk magnet */
+      const bar = new T.Group();
+      const barBody = new T.Mesh(new T.CylinderGeometry(0.1, 0.1, 0.9, 14), K.mat(0xffffff, { roughness: 0.3 }));
+      barBody.rotation.z = Math.PI / 2;
+      const barRing = new T.Mesh(new T.TorusGeometry(0.1, 0.02, 8, 16), K.mat(0xb9c3be));
+      barRing.rotation.y = Math.PI / 2;
+      bar.add(barBody, barRing);
+      bar.position.y = flo + 0.11; bar.visible = false;
+      scene.add(bar);
+
+      /* ----- keadaan ----- */
+      let st = fresh();
       let seqTimer = null;
+      let stirring = false, stirSpin = 0;
       const logHost = root.querySelector('#log');
       let logs = [];
+      const elPH = root.querySelector('#r-ph'), elT = root.querySelector('#r-t'), elV = root.querySelector('#r-v');
+      const mark = root.querySelector('#phmark');
 
-      function fmtMol(x) { return U.fmt(x * 1000, x * 1000 < 10 ? 2 : 1) + ' mmol'; }
+      const fmtMol = (x) => U.fmt(x * 1000, x * 1000 < 10 ? 2 : 1) + ' mmol';
 
       function refresh() {
         const pH = calcPH(st);
-        root.querySelector('#r-ph').textContent = pH === null ? '–' : U.fmt(pH, 1);
-        const bar = root.querySelector('#phbar i');
-        bar.style.left = (pH === null ? 50 : U.clamp(pH / 14, 0, 1) * 100) + '%';
-        root.querySelector('#r-t').textContent = U.fmt(temperature(st), 1) + ' °C';
-        root.querySelector('#r-v').textContent = U.fmt(st.vol, 1) + ' mL';
+        elPH.textContent = pH === null ? '–' : U.fmt(pH, 1);
+        mark.style.left = (pH === null ? 50 : U.clamp(pH / 14, 0, 1) * 100) + '%';
+        elT.innerHTML = U.fmt(temperature(st), 1) + '<small>°C</small>';
+        elV.innerHTML = U.fmt(st.vol, 1) + '<small>mL</small>';
         const ids = Object.keys(st.n).filter((id) => st.n[id] > 1e-7).sort((a, b) => st.n[b] - st.n[a]);
         const ct = root.querySelector('#contents');
-        if (!ids.length) { ct.innerHTML = '<p class="hint">Gelas masih kosong.</p>'; return; }
-        ct.innerHTML = '<table><thead><tr><th>Zat</th><th>Jumlah</th><th>Massa</th><th>Fase</th></tr></thead><tbody>' +
+        if (!ids.length) { ct.innerHTML = '<p>Gelas masih kosong.</p>'; return; }
+        ct.innerHTML = '<table class="tbl"><thead><tr><th>Zat</th><th>Jumlah</th><th>Massa</th><th>Fase</th></tr></thead><tbody>' +
           ids.map((id) => {
             const s = SP[id], n = st.n[id];
             const ph = { aq: 'larutan', s: 'padat', l: 'cair' }[s.ph];
-            const nm = id === 'h2o' ? 'Air (hasil reaksi)' : s.n;
-            return `<tr><td><b>${s.f}</b> <span class="hint">${nm}</span></td><td>${fmtMol(n)}</td><td>${s.M ? U.fmt(n * s.M, 2) + ' g' : '–'}</td><td><span class="badge">${ph}</span></td></tr>`;
+            return `<tr><td>${s.f}</td><td>${fmtMol(n)}</td><td>${s.M ? U.fmt(n * s.M, 2) + ' g' : '–'}</td><td><span class="badge">${ph}</span></td></tr>`;
           }).join('') + '</tbody></table>';
       }
-
       function renderLog() {
-        if (!logs.length) { logHost.innerHTML = '<p class="hint">Tuang bahan untuk memulai. Catatan terbaru ada di atas.</p>'; return; }
-        logHost.innerHTML = logs.slice(0, 40).join('');
+        logHost.innerHTML = logs.length ? '<ul class="log">' + logs.slice(0, 40).join('') + '</ul>' : '<p>Tuang bahan untuk memulai. Catatan terbaru ada di atas.</p>';
       }
 
       function add(id) {
         const s = SP[id];
         if (st.vol + s.vol > 100) {
-          logs.unshift('<div class="lg muted">Gelas hampir penuh (maks. 100 mL). Kosongkan gelas dulu.</div>'); renderLog(); return;
+          logs.unshift('<li class="quiet">Gelas hampir penuh (maksimal 100 mL). Kosongkan gelas dulu.</li>'); renderLog(); return;
         }
         st.n[id] = (st.n[id] || 0) + s.amt;
         st.vol += s.vol;
         const pc = s.col || (s.ph === 'aq' ? [205, 232, 245] : [220, 220, 220]);
         st.pour = { t: 0, col: pc, solid: s.ph === 's' };
         const evs = react(st);
-        let html = `<div class="lg${evs.length ? '' : ' muted'}"><div>+ 1 porsi <b>${s.f}</b> <span class="hint">${s.n}</span></div>`;
+        let html = `<li${evs.length ? '' : ' class="quiet"'}><div>Tambah 1 porsi <b>${s.f}</b> (${s.n})</div>`;
         if (!evs.length) html += '<div class="obs">Tidak ada reaksi yang terlihat dengan isi gelas saat ini.</div>';
-        let gas = false, ppt = null;
         evs.forEach((ev) => {
           const r = ev.r;
-          let gasTxt = '';
+          let gasTxt = '', ppt = null;
           Object.keys(r.pr).forEach((k) => {
             const p = SP[k];
-            if (p.ph === 'g') { gas = true; st.fizz = Math.min(1, st.fizz + 0.35 + ev.xi * r.pr[k] * 25); gasTxt += ` Gas ${p.f} ≈ ${U.fmt(ev.xi * r.pr[k] * 24500, 0)} mL (25 °C, 1 atm).`; }
-            if (p.ph === 's') { ppt = p.col; }
+            if (p.ph === 'g') { st.fizz = Math.min(1, st.fizz + 0.35 + ev.xi * r.pr[k] * 25); gasTxt += ` Gas ${p.f} sekitar ${U.fmt(ev.xi * r.pr[k] * 24500, 0)} mL (25 °C, 1 atm).`; }
+            if (p.ph === 's') ppt = p.col;
           });
           if (ppt) { st.turbid = 1; st.turbCol = ppt; }
           const heat = r.dH < -1 ? ' Melepas kalor (eksoterm).' : r.dH > 1 ? ' Menyerap kalor (endoterm).' : '';
-          html += `<div style="margin-top:6px"><b>${r.n}</b> <span class="hint">(${U.fmt(ev.xi * 1000, 1)} mmol)</span><div class="eq">${eqText(r)}</div><div class="obs">${r.obs}${gasTxt}${heat}</div></div>`;
+          html += `<div style="margin-top:8px"><b>${r.n}</b> (${U.fmt(ev.xi * 1000, 1)} mmol)<div class="eq">${eqText(r)}</div><div class="obs">${r.obs}${gasTxt}${heat}</div></div>`;
         });
-        html += '</div>';
+        html += '</li>';
         logs.unshift(html);
-        renderLog();
-        refresh();
+        renderLog(); refresh();
       }
-
       function reset() {
         if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
-        st = fresh(); bubbles = []; logs = [];
+        st = fresh(); logs = [];
+        bub.forEach((b) => { b.on = false; });
         renderLog(); refresh();
       }
 
@@ -300,10 +444,11 @@
       root.querySelector('#b-water').addEventListener('click', () => {
         if (st.vol + 10 > 100) return;
         st.vol += 10; st.pour = { t: 0, col: [205, 232, 245], solid: false };
-        logs.unshift('<div class="lg muted">+ 10 mL air — larutan menjadi lebih encer dan suhu bergerak mendekati suhu ruang.</div>');
+        logs.unshift('<li class="quiet">Tambah 10 mL air. Larutan lebih encer dan suhu bergerak mendekati suhu ruang.</li>');
         renderLog(); refresh();
       });
       root.querySelector('#b-reset').addEventListener('click', reset);
+      root.querySelector('#stir').addEventListener('change', (e) => { stirring = e.target.checked; });
       root.querySelector('#presets').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
         const seq = PRESETS[+b.dataset.i][1].slice();
@@ -314,123 +459,119 @@
           seqTimer = setTimeout(step, 1500);
         })();
       });
+      /* untuk pengujian dan tombol cepat */
+      root.__sim = { add, reset, get st() { return st; } };
 
-      /* ----- gambar ----- */
-      function draw(t) {
-        const ctx = c.ctx, W = c.W, H = c.H;
-        ctx.clearRect(0, 0, W, H);
-        const bw = W * 0.46, bx = W * 0.14, by = H * 0.1, bh = H * 0.78, bot = by + bh, rad = Math.min(22, bw * 0.12);
-        const path = () => {
-          ctx.beginPath();
-          ctx.moveTo(bx, by); ctx.lineTo(bx, bot - rad); ctx.quadraticCurveTo(bx, bot, bx + rad, bot);
-          ctx.lineTo(bx + bw - rad, bot); ctx.quadraticCurveTo(bx + bw, bot, bx + bw, bot - rad); ctx.lineTo(bx + bw, by);
-        };
-        /* meja */
-        ctx.fillStyle = '#0d1a34'; ctx.fillRect(0, bot + 6, W, H - bot);
-        /* kaca belakang */
-        ctx.save(); path(); ctx.lineTo(bx, by); ctx.closePath();
-        ctx.fillStyle = 'rgba(180,215,255,0.05)'; ctx.fill(); ctx.clip();
+      /* ----- per bingkai ----- */
+      let simT = 0;
+      S.tick((dt) => {
+        simT += dt;
+        st.fizz *= Math.exp(-dt / 1.6); if (st.fizz < 0.01) st.fizz = 0;
+        st.turbid = Math.max(0, st.turbid - dt * 0.12);
+        if (st.pour) { st.pour.t += dt; if (st.pour.t > 1) st.pour = null; }
+        const has = st.vol > 0.4;
+        const lvl = flo + st.vol * mLv;
         /* cairan */
-        const lvl = U.clamp(st.vol / 100, 0, 1);
-        const ly = bot - lvl * bh;
-        if (st.vol > 0.4) {
+        liq.visible = surf.visible = has;
+        if (has) {
+          const h = Math.max(0.02, lvl - flo);
+          liq.scale.y = h; liq.position.y = flo + h / 2;
+          surf.position.y = lvl;
           const lc = liquidColor(st);
-          const gr = ctx.createLinearGradient(0, ly, 0, bot);
-          gr.addColorStop(0, U.rgba(lc, lc[3] * 0.85));
-          gr.addColorStop(1, U.rgba(lc, Math.min(1, lc[3] * 1.1)));
-          ctx.fillStyle = gr; ctx.fillRect(bx, ly, bw, bot - ly);
-          ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(bx, ly, bw, 2);
+          liqMat.color.copy(K.col(lc));
+          liqMat.opacity = Math.min(0.96, 0.18 + lc[3] * 0.82);
         }
-        /* padatan / endapan */
-        let cur = bot;
-        solids(st).forEach((id) => {
-          const s = SP[id];
-          const hh = Math.max(5, 0.28 * (1 - Math.exp(-st.n[id] * 45)) * bh);
-          const rnd = U.rng(id.length * 977 + id.charCodeAt(0));
-          ctx.fillStyle = U.rgba(s.col, 1); ctx.fillRect(bx, cur - hh, bw, hh);
-          const metal = id === 'zn' || id === 'mg' || id === 'cu';
-          for (let i = 0; i < 70; i++) {
-            const px = bx + rnd() * bw, py = cur - hh + rnd() * hh, sz = metal ? 2 + rnd() * 4 : 1 + rnd() * 2;
-            ctx.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.22)';
-            ctx.fillRect(px, py, sz, sz);
+        /* padatan */
+        const sol = solids(st);
+        let cur = flo;
+        beds.forEach((bd, i) => {
+          const id = sol[i];
+          if (!id) { bd.body.visible = bd.chunks.visible = false; bd.id = null; return; }
+          const hh = Math.max(0.1, 1.15 * (1 - Math.exp(-st.n[id] * 45)));
+          bd.body.visible = bd.chunks.visible = true;
+          bd.body.scale.y = hh; bd.body.position.y = cur + hh / 2;
+          if (bd.id !== id) {
+            const col = SP[id].col;
+            bd.body.material.color.copy(K.col(col));
+            bd.chunks.material.color.copy(K.col(col).multiplyScalar(0.92));
+            const metal = id === 'zn' || id === 'mg' || id === 'cu';
+            bd.chunks.material.metalness = metal ? 0.7 : 0; bd.chunks.material.roughness = metal ? 0.38 : 0.85;
+            bd.chunks.material.envMapIntensity = metal ? 1 : 0.35;
+            bd.id = id; bd.h = -1;
           }
-          cur -= hh;
+          if (Math.abs(bd.h - hh) > 0.004 || Math.abs(bd.y0 - cur) > 0.004) { placeChunks(bd, id, cur, hh); bd.h = hh; bd.y0 = cur; }
+          cur += hh;
         });
+        const bedTop = cur;
         /* gelembung */
-        ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1;
-        bubbles.forEach((b) => { ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 6.2832); ctx.fill(); ctx.stroke(); });
-        ctx.restore();
-        /* kaca depan */
-        path(); ctx.strokeStyle = 'rgba(205,230,255,0.85)'; ctx.lineWidth = 3; ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(bx - 7, by - 4); ctx.lineTo(bx, by); ctx.moveTo(bx + bw + 7, by - 4); ctx.lineTo(bx + bw, by); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(bx + 6, by + 14); ctx.lineTo(bx + 6, bot - 40); ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 4; ctx.stroke();
-        /* skala */
-        ctx.font = '11px system-ui'; ctx.fillStyle = 'rgba(205,225,255,0.7)'; ctx.strokeStyle = 'rgba(205,225,255,0.55)'; ctx.lineWidth = 1;
-        for (let v = 25; v <= 100; v += 25) {
-          const y = bot - (v / 100) * bh;
-          ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + 14, y); ctx.stroke();
-          ctx.fillText(v + ' mL', bx + 18, y + 4);
+        if (st.fizz > 0 && has) {
+          spawnAcc += st.fizz * 150 * dt;
+          while (spawnAcc >= 1) {
+            spawnAcc -= 1;
+            const b = bub.find((q) => !q.on);
+            if (!b) break;
+            const r = Math.sqrt(Math.random()) * (ri - 0.15), a = Math.random() * 6.2832;
+            b.on = true; b.pop = 0; b.x = Math.cos(a) * r; b.z = Math.sin(a) * r; b.y = bedTop + 0.05;
+            b.vy = 1.1 + Math.random() * 1.6; b.r = 0.035 + Math.random() * 0.06; b.ph = Math.random() * 6.2832;
+          }
+        }
+        for (let i = 0; i < NB; i++) {
+          const b = bub[i];
+          if (!b.on) { if (b.shown) { K.setInst(bubMesh, i, 0, -99, 0, 0.0001); b.shown = false; } continue; }
+          if (b.pop > 0) { b.pop -= dt; if (b.pop <= 0) { b.on = false; continue; } K.setInst(bubMesh, i, b.x, lvl, b.z, b.r * 1.15); b.shown = true; continue; }
+          b.y += b.vy * dt; b.x += Math.sin(b.ph + b.y * 3) * 0.12 * dt; b.z += Math.cos(b.ph + b.y * 2.6) * 0.12 * dt;
+          if (stirring) { const a = 2.2 * dt, c = Math.cos(a), s = Math.sin(a), x = b.x * c - b.z * s; b.z = b.x * s + b.z * c; b.x = x; }
+          if (!has || b.y >= lvl - b.r) { b.y = lvl - b.r; b.pop = 0.35 + Math.random() * 0.4; }
+          K.setInst(bubMesh, i, b.x, b.y, b.z, b.r); b.shown = true;
+        }
+        bubMesh.instanceMatrix.needsUpdate = true;
+        /* endapan melayang */
+        const sa = Math.min(1, st.turbid * 1.2);
+        sMat.opacity = has ? sa * 0.9 : 0;
+        if (sa > 0.01 && has) {
+          sMat.color.copy(K.col(st.turbCol));
+          const span = Math.max(0.1, lvl - bedTop - 0.05);
+          const swirl = stirring ? 1.6 : 0.12;
+          for (let i = 0; i < NS; i++) {
+            const p = susp[i];
+            p.y -= p.v * dt * 0.35 / Math.max(span, 0.5);
+            if (p.y < 0) p.y += 1;
+            p.a += swirl * dt;
+            sPos[i * 3] = Math.cos(p.a) * p.r; sPos[i * 3 + 1] = bedTop + 0.05 + p.y * span; sPos[i * 3 + 2] = Math.sin(p.a) * p.r;
+          }
+          sGeo.attributes.position.needsUpdate = true;
         }
         /* aliran tuangan */
         if (st.pour && st.pour.t < 0.8) {
-          const k = st.pour.t / 0.8, cx = bx + bw / 2, ytop = Math.max(0, by - 40);
-          const yend = st.vol > 0.4 ? ly : bot - 4;
-          ctx.globalAlpha = 1 - k * k;
+          const k = st.pour.t / 0.8, end = has ? lvl : flo + 0.02;
           if (st.pour.solid) {
-            ctx.fillStyle = U.rgba(st.pour.col, 1);
-            for (let i = 0; i < 16; i++) {
-              const py = ytop + ((k * 1.6 + i * 0.07) % 1) * (yend - ytop);
-              ctx.fillRect(cx - 8 + ((i * 53) % 17), py, 3, 3);
+            stream.visible = false; grains.visible = true;
+            grainMat.color.copy(K.col(st.pour.col)); grainMat.opacity = 1 - k * k;
+            for (let i = 0; i < 24; i++) {
+              const f = (k * 1.5 + i * 0.043) % 1;
+              grainPos[i * 3] = ((i * 37) % 11 - 5) * 0.045; grainPos[i * 3 + 1] = topY + (end - topY) * f; grainPos[i * 3 + 2] = ((i * 53) % 9 - 4) * 0.045;
             }
+            grainGeo.attributes.position.needsUpdate = true;
           } else {
-            ctx.fillStyle = U.rgba(st.pour.col, 0.85);
-            ctx.fillRect(cx - 3, ytop, 6, Math.max(0, yend - ytop));
+            grains.visible = false; stream.visible = true;
+            const len = Math.max(0.01, topY - end);
+            stream.scale.y = len; stream.position.y = end + len / 2;
+            streamMat.color.copy(K.col(st.pour.col)); streamMat.opacity = 0.85 * (1 - k * k);
           }
-          ctx.globalAlpha = 1;
-        }
-        /* termometer */
-        const tx = bx + bw + W * 0.1, tt = by + 6, tb = bot - 22, tw = 13;
-        ctx.fillStyle = 'rgba(255,255,255,0.06)'; U.roundRect(ctx, tx - tw / 2, tt, tw, tb - tt, 6); ctx.fill();
-        ctx.strokeStyle = 'rgba(205,230,255,0.7)'; ctx.lineWidth = 2; U.roundRect(ctx, tx - tw / 2, tt, tw, tb - tt, 6); ctx.stroke();
-        const T = temperature(st), tf = U.clamp(T / 100, 0, 1);
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath(); ctx.arc(tx, tb + 12, 12, 0, 6.2832); ctx.fill();
-        ctx.fillRect(tx - 3, tb - tf * (tb - tt - 8), 6, tf * (tb - tt - 8) + 6);
-        ctx.fillStyle = 'rgba(205,225,255,0.75)'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
-        for (let v = 0; v <= 100; v += 25) { const y = tb - (v / 100) * (tb - tt - 8); ctx.fillRect(tx + tw / 2 + 2, y, 5, 1); ctx.fillText(v + '°', tx + tw / 2 + 9, y + 3); }
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-        ctx.fillText(U.fmt(T, 1) + ' °C', tx, tb + 36);
-        ctx.textAlign = 'left';
-      }
+        } else { stream.visible = false; grains.visible = false; }
+        /* termometer dan pengaduk */
+        const Tc = temperature(st), tf = U.clamp(Tc / 100, 0.01, 1);
+        const colH = 0.2 + tf * 4.2;
+        colm.scale.y = colH; colm.position.y = 0.14 + colH / 2;
+        tLab.userData.set(U.fmt(Tc, 1) + ' °C');
+        bar.visible = stirring && has;
+        if (stirring) stirSpin += dt * 11;
+        bar.rotation.y = stirSpin;
+        led.material.color.setHex(stirring ? 0x35a05a : 0xb9c3be);
+      });
 
-      function update(dt) {
-        st.fizz *= Math.exp(-dt / 1.6); if (st.fizz < 0.01) st.fizz = 0;
-        st.turbid = Math.max(0, st.turbid - dt * 0.3);
-        if (st.pour) { st.pour.t += dt; if (st.pour.t > 1) st.pour = null; }
-        const W = c.W, H = c.H;
-        const bw = W * 0.46, bx = W * 0.14, by = H * 0.1, bh = H * 0.78, bot = by + bh;
-        const ly = bot - U.clamp(st.vol / 100, 0, 1) * bh;
-        if (st.fizz > 0 && st.vol > 0.4) {
-          spawnAcc += st.fizz * 260 * dt;
-          while (spawnAcc >= 1) {
-            spawnAcc -= 1;
-            bubbles.push({ x: bx + 8 + Math.random() * (bw - 16), y: bot - 4 - Math.random() * 12, r: 1.5 + Math.random() * 3.2, vy: 40 + Math.random() * 70, ph: Math.random() * 6 });
-          }
-        }
-        for (let i = bubbles.length - 1; i >= 0; i--) {
-          const b = bubbles[i];
-          b.y -= b.vy * dt; b.x += Math.sin(b.ph + b.y * 0.08) * 12 * dt;
-          if (b.y < ly + 2 || bubbles.length > 400) bubbles.splice(i, 1);
-        }
-        if (bubbles.length > 400) bubbles.length = 400;
-        refreshLive();
-      }
-      /* warna cairan berubah saat endapan mengendap → hanya perlu menggambar ulang, tak perlu refresh tabel */
-      function refreshLive() {}
-
-      const stop = U.loop((dt, t) => { update(dt); draw(t); });
       refresh();
-      return () => { stop(); if (seqTimer) clearTimeout(seqTimer); c.destroy(); };
+      return () => { if (seqTimer) clearTimeout(seqTimer); S.dispose(); dotTex.dispose(); };
     }
   });
 })();
