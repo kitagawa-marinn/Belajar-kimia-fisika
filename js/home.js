@@ -68,7 +68,7 @@
           <div class="sec-title"><h2>Simulator</h2></div>
           <div id="idx"></div>
 
-          <div class="sec-title"><h2>Materi bacaan</h2><a href="#/materi">Lihat semua</a></div>
+          <div class="sec-title"><h2>Materi bacaan</h2><span style="display:flex;gap:18px"><a href="#/kuis">Coba kuis</a><a href="#/materi">Lihat semua</a></span></div>
           <ol class="toc" id="toc"></ol>
         </div>`;
 

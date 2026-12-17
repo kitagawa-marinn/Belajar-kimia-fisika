@@ -152,6 +152,7 @@
     ['gaya', 'Bidang miring', '#1a78b4', '#ffffff'],
     ['listrik', 'Rangkaian listrik', '#3558c4', '#ffffff'],
     ['gelombang', 'Gelombang', '#6a43b8', '#ffffff'],
+    ['kuis', 'Kuis', '#c2388a', '#ffffff'],
     ['materi', 'Materi', '#142030', '#ffffff']
   ];
   KF.RAMP = RAMP;

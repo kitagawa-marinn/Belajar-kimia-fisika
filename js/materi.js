@@ -360,7 +360,7 @@
             <h1>${art.title}</h1>
             <p class="hint" style="margin:0 0 6px;color:var(--ink-2)">${art.time} menit baca</p>
             ${art.body}
-            <div class="try"><p>Praktik langsung: ${art.sim[1]}.</p><a class="btn sm" href="#/${art.sim[0]}" style="background:${r ? r[2] : 'var(--hue)'};color:${r ? r[3] : '#fff'}">Buka simulator</a></div>
+            <div class="try"><p>Praktik langsung: ${art.sim[1]}.</p><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#/${art.sim[0]}" style="background:${r ? r[2] : 'var(--hue)'};color:${r ? r[3] : '#fff'}">Buka simulator</a>${KF.hasQuiz && KF.hasQuiz(art.id) ? `<a class="btn line sm" href="#/kuis/${art.id}">Kuis materi ini</a>` : ''}</span></div>
             <h2>Bacaan lanjutan</h2>
             <ul class="src">${art.src.map((k) => `<li><a href="${S[k][1]}" target="_blank" rel="noopener noreferrer">${S[k][0]}</a></li>`).join('')}</ul>
             <p style="font-size:.9rem;color:var(--ink-2)">Ringkasan ini ditulis ulang untuk keperluan belajar. Untuk penjelasan dan latihan soal yang lebih lengkap, buka rujukan di atas.</p>
